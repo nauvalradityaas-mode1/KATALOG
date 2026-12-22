@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog HIMATHRIK</title>
+<meta name="description" content="Katalog produk, inventaris sewa, dan paket sponsorship HIMATHRIK, FPIK Universitas Brawijaya.">
+<meta name="theme-color" content="#C8102E">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C8102E;
+  --red-dark:#A00D25;
+  --navy:#1D4E6E;
+  --tint:#EEF3F7;
+  --tint2:#DCE7EF;
+  --ink:#1B2530;
+  --muted:#55606B;
+  --bg:#FAFAF8;
+  --card:#FFFFFF;
+  --line:#E2E0DA;
+  --r-card:22px;
+  --r-ctl:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul,ol{list-style:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+a[href],button:not(:disabled),summary,label[for],select,[role="button"]{cursor:pointer}
+button:disabled,[aria-disabled="true"]{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+footer :focus-visible{outline-color:#fff}
+
+.skip{position:absolute;left:12px;top:-64px;background:#fff;color:var(--navy);padding:10px 16px;border-radius:var(--r-ctl);font-weight:700;z-index:30;border:2px solid var(--navy)}
+.skip:focus{top:12px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(250,250,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);line-height:1.2}
+.brand img{height:44px;width:auto;mix-blend-mode:multiply}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+#nav ul{display:flex;gap:6px;font-weight:600;font-size:14px}
+#nav a{display:block;padding:10px 14px;border-radius:var(--r-ctl)}
+#nav a:hover{background:var(--tint);color:var(--navy)}
+#nav a[aria-current="page"]{background:var(--tint);color:var(--navy);font-weight:800}
+.menu-btn{display:none;background:#fff;border:1.5px solid var(--navy);color:var(--navy);font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:var(--r-ctl);min-height:44px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;border-radius:var(--r-ctl);font:inherit;font-weight:700;font-size:14px;border:2px solid transparent;text-align:center}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dark)}
+.btn-line{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn-line:hover{background:var(--navy);color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--tint);border-color:var(--line);color:var(--muted);transform:none}
+
+.demo{background:var(--tint);color:var(--ink);font-size:14px;text-align:center;padding:10px 20px;border-bottom:1px solid var(--line)}
+
+.hero{padding-top:56px;padding-bottom:32px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.15;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.hero p{color:var(--muted);font-size:17px;max-width:500px;margin-top:16px}
+.arch{background:var(--tint);border-radius:50% 50% 28px 28px / 34% 34% 28px 28px;aspect-ratio:4/5;display:grid;place-items:center;padding:14%;max-width:320px;width:100%;justify-self:center}
+.arch img{width:100%;height:auto;mix-blend-mode:multiply}
+.arch .fallback{font-size:30px;font-weight:800;color:var(--navy)}
+
+.sec{padding:32px 0}
+.sec-head{margin-bottom:20px}
+h2{font-size:26px;font-weight:800;color:var(--navy);line-height:1.25}
+.sec-head p{color:var(--muted);font-size:15px;margin-top:2px}
+.more{margin-top:24px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:14px}
+.chips a:hover{border-color:var(--navy)}
+.chips a[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.page-head{padding-top:40px;padding-bottom:4px}
+.page-head p{color:var(--muted);margin-top:6px;max-width:620px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.crumb a{color:var(--navy);font-weight:600;text-decoration:underline}
+.how{font-size:14px;margin:4px 0 20px;max-width:620px;color:var(--ink)}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.pcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.pimg{aspect-ratio:1/1;background:var(--tint);display:grid;place-items:center;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.ph{font-size:64px;font-weight:800;color:var(--navy);opacity:.5}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.pname{font-size:17px;font-weight:700;line-height:1.3;color:var(--ink)}
+.psub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.go{flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--bg)}
+.pcard:hover{border-color:var(--navy)}
+.pcard:hover .go{background:var(--navy);border-color:var(--navy);color:#fff}
+.empty{grid-column:1/-1;color:var(--muted);padding:28px 0}
+
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding:12px 0 8px}
+.dphoto{position:relative;margin:14px 0 0 14px}
+.dphoto::before{content:"";position:absolute;inset:-14px 14px 14px -14px;background:var(--tint2);border-radius:30px}
+.dphoto .box{position:relative;aspect-ratio:1/1;border-radius:30px;overflow:hidden;background:var(--tint);border:1px solid var(--line);display:grid;place-items:center}
+.dphoto img{width:100%;height:100%;object-fit:cover}
+.dphoto .ph{font-size:96px}
+.dinfo .k{font-size:13px;font-weight:600;color:var(--muted)}
+.dinfo h1{font-size:clamp(28px,4.5vw,42px);margin:4px 0 8px}
+.dprice{font-size:24px;font-weight:800;color:var(--navy)}
+.ddesc{color:var(--muted);margin-top:12px;font-size:16px;max-width:480px}
+.dmeta{margin-top:16px;display:grid;gap:4px;font-size:14px}
+.dmeta b{font-weight:600}
+.dbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.pj{font-size:13px;color:var(--muted);margin-top:12px}
+
+.s-sec h3{font-size:20px;color:var(--navy);margin:40px 0 14px}
+.s-sec h4{font-size:16px;color:var(--ink);margin-bottom:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.bullets{list-style:disc;padding-left:20px;display:grid;gap:6px;font-size:15px}
+ol.bullets{list-style:decimal}
+.tbl-desk table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:#fff;font-size:14px}
+.tbl-desk th,.tbl-desk td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center}
+.tbl-desk thead th{background:var(--tint);color:var(--navy);font-weight:700}
+.tbl-desk tbody th{text-align:left;font-weight:600;width:26%}
+.tbl-desk tbody tr:last-child th,.tbl-desk tbody tr:last-child td{border-bottom:0}
+.tbl-desk tr.nominal th,.tbl-desk tr.nominal td{font-weight:800;color:var(--navy);background:var(--bg)}
+.tbl-mob{display:none;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tier{border:1px solid var(--line);border-radius:var(--r-card);padding:18px;background:#fff}
+.tier h4{font-size:17px;color:var(--navy);margin:0}
+.tier .nom{font-size:20px;font-weight:800;margin:2px 0 10px}
+.tier ul{display:grid;gap:6px;font-size:14px}
+.tier li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:6px}
+.tier li b{white-space:nowrap}
+.catatan{margin-top:14px;font-size:14px;color:var(--muted);max-width:720px}
+
+.state{text-align:center;padding:90px 20px;color:var(--muted)}
+.state h1{font-size:26px;margin-bottom:8px}
+.state .btn{margin-top:18px}
+.spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--navy);border-radius:50%;margin:0 auto 14px;animation:putar 1s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+
+footer{background:var(--navy);color:#E6EEF4;margin-top:48px;padding:40px 0 24px}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+footer h2{color:#fff;font-size:16px;margin-bottom:8px}
+footer p{font-size:14px;max-width:420px}
+.flinks{columns:2;font-size:14px}
+.flinks a{display:block;padding:6px 0}
+.flinks a:hover{text-decoration:underline}
+.copy{border-top:1px solid rgba(255,255,255,.2);margin-top:28px;padding-top:16px;font-size:13px;color:#C3D3DE}
+
+@media(max-width:900px){
+  .tbl-desk{display:none}
+  .tbl-mob{display:grid}
+}
+@media(max-width:820px){
+  .hero{padding-top:36px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .arch{max-width:240px}
+  .foot{grid-template-columns:1fr}
+  .detail{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:720px){
+  .menu-btn{display:block}
+  #nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px}
+  #nav.open{display:block}
+  #nav ul{flex-direction:column;gap:0}
+  #nav a{padding:14px 4px;border-radius:0;border-bottom:1px solid var(--line)}
+  #nav a[aria-current="page"]{background:none}
+}
+@media(max-width:560px){
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pbar{padding:12px}
+  .pname{font-size:15px}
+  .go{width:30px;height:30px}
+  .ph{font-size:44px}
+  .sec{padding:24px 0}
+  .flinks{columns:1}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#app">Lewati ke konten</a>
+
+<header>
+  <div class="wrap nav">
+    <a href="#/" class="brand">
+      <img src="logo.png" alt="" width="44" height="44">
+      <div>HIMATHRIK<small>Teknologi Hasil Perikanan UB</small></div>
+    </a>
+    <nav id="nav" aria-label="Menu utama">
+      <ul>
+        <li><a href="#/" data-nav="beranda">Beranda</a></li>
+        <li><a href="#/katalog" data-nav="katalog">Katalog</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<div id="demo" class="demo" hidden>Mode contoh. Data di halaman ini belum tersambung ke Google Sheets.</div>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>HIMATHRIK</h2>
+        <p>Himpunan Mahasiswa Teknologi Hasil Perikanan, Fakultas Perikanan dan Ilmu Kelautan, Universitas Brawijaya.</p>
+      </div>
+      <nav aria-label="Kategori katalog">
+        <h2>Katalog</h2>
+        <div class="flinks">
+          <a href="#/katalog/pdh">PDH</a>
+          <a href="#/katalog/jaslab">Jas Lab</a>
+          <a href="#/katalog/merchandise">Merchandise</a>
+          <a href="#/katalog/aksesoris">Aksesoris Himpunan</a>
+          <a href="#/katalog/inventarisasi">Inventarisasi</a>
+          <a href="#/katalog/sponsor">Sponsor</a>
+        </div>
+      </nav>
+    </div>
+    <div class="copy">© <span id="tahun">2026</span> HIMATHRIK</div>
+  </div>
+</footer>
+
+<script>
+// Tempel URL web app Apps Script (berakhiran /exec). Kosong berarti mode contoh.
+const API_URL = "https://script.google.com/macros/s/AKfycbwLE4iWRH3B-lhWY-NS2P_kU3tMjPUZd2vuewaPEc_pnegRrH4JRoVtz1ZH1-0hRWQg/exec";
+
+const REFRESH_MS = 60000;
+const CACHE_KEY = "katalog_himathrik_v2";
+
+// Nilai awal. Nama, deskripsi, link form, dan PJ ditimpa oleh sheet Pengaturan.
+const KATEGORI = {
+  pdh: { nama: "PDH", tipe: "po", deskripsi: "Pakaian dinas harian himpunan.", formUrl: "", pj: { nama: "PJ PDH", wa: "" } },
+  jaslab: { nama: "Jas Lab", tipe: "po", deskripsi: "Jas laboratorium untuk praktikum.", formUrl: "", pj: { nama: "PJ Jas Lab", wa: "" } },
+  merchandise: { nama: "Merchandise", tipe: "po", deskripsi: "Stiker, pin, dan gantungan kunci.", formUrl: "", pj: { nama: "PJ Merchandise", wa: "" } },
+  aksesoris: { nama: "Aksesoris Himpunan", tipe: "po", deskripsi: "Pin, lanyard, dan jaket himpunan.", formUrl: "", pj: { nama: "PJ Aksesoris", wa: "" } },
+  inventarisasi: { nama: "Inventarisasi", tipe: "sewa", deskripsi: "Aset himpunan yang bisa disewa.", formUrl: "", pj: { nama: "PJ Inventaris", wa: "" } },
+  sponsor: { nama: "Sponsor", tipe: "info", deskripsi: "Benefit dan paket kerja sama untuk perusahaan atau instansi yang ingin mendukung kegiatan himpunan.", formUrl: "", pj: { nama: "Contact person sponsor", wa: "" } }
+};
+const ITEM = ["pdh", "jaslab", "merchandise", "aksesoris", "inventarisasi"];
+const GRUP_PO = ["pdh", "jaslab", "merchandise", "aksesoris"];
+const SPONSOR = ["sponsor_benefit", "sponsor_paket", "sponsor_partner", "sponsor_syarat"];
+
+const DEMO = {
+  pdh: [{ nama: "PDH Himpunan", harga: 150000, ukuran: "S, M, L, XL", ukuran_besar: "2XL, 3XL, 4XL", tambahan_ukuran_besar: 10000, deskripsi: "Contoh data PDH.", foto: "", unggulan: true }],
+  jaslab: [{ nama: "Jas Lab Himpunan", harga: 120000, ukuran: "S, M, L, XL", bahan: "Katun", deskripsi: "Contoh data jas lab.", foto: "", unggulan: true }],
+  merchandise: [
+    { nama: "Stiker Himpunan", jenis: "Stiker", harga: 5000, deskripsi: "Contoh data stiker.", foto: "", unggulan: true },
+    { nama: "Pin Himpunan", jenis: "Pin", harga: 10000, deskripsi: "Contoh data pin.", foto: "" }
+  ],
+  aksesoris: [{ nama: "Lanyard Himpunan", jenis: "Lanyard", harga: 15000, deskripsi: "Contoh data lanyard.", foto: "", unggulan: true }],
+  inventarisasi: [{ nama: "Proyektor", jumlah: 2, kondisi: "Baik", harga_sewa: "Rp50.000 / hari", deskripsi: "Contoh data inventaris.", ketentuan: "", foto: "" }],
+  sponsor_benefit: [{ kelompok: "Umum", isi: "Contoh keuntungan umum." }, { kelompok: "Spesifik", isi: "Contoh keuntungan spesifik." }],
+  sponsor_paket: [
+    { penawaran: "Logo pada poster", platinum: "✓", gold: "✓" },
+    { penawaran: "Nominal", platinum: "Rp 20.000.000", gold: "Rp 15.000.000" }
+  ],
+  sponsor_partner: [],
+  sponsor_syarat: [{ jenis: "Syarat", isi: "Contoh syarat dan ketentuan." }]
+};
+
+let DATA = {};
+let status = "memuat";
+let teksTerakhir = "";
+
+const $app = document.getElementById("app");
+const $nav = document.getElementById("nav");
+const $menuBtn = document.getElementById("menuBtn");
+
+ITEM.concat(SPONSOR).forEach(function(k){ DATA[k] = []; });
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function rupiah(n){
+  const x = Number(n);
+  return x ? "Rp" + x.toLocaleString("id-ID") : "Harga menyusul";
+}
+
+function hargaSewa(v){
+  if(typeof v === "number") return "Rp" + v.toLocaleString("id-ID");
+  return v ? String(v) : "Hubungi contact person";
+}
+
+function slugify(s){
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "item";
+}
+
+function beriSlug(list){
+  const pakai = {};
+  list.forEach(function(p){
+    const dasar = slugify(p.nama);
+    let s = dasar, i = 2;
+    while(pakai[s]) s = dasar + "-" + (i++);
+    pakai[s] = true;
+    p._slug = s;
+  });
+}
+
+function nomorWA(n){
+  let d = String(n || "").replace(/\D/g, "");
+  if(d.indexOf("0") === 0) d = "62" + d.slice(1);
+  return d.length > 5 ? d : "";
+}
+
+function waLink(wa, pesan){
+  const no = nomorWA(wa);
+  return no ? "https://wa.me/" + no + "?text=" + encodeURIComponent(pesan) : "";
+}
+
+function adaHttp(u){ return /^https?:\/\//i.test(String(u || "").trim()); }
+
+function gagalFoto(el){
+  const s = document.createElement("span");
+  s.className = "ph";
+  s.setAttribute("aria-hidden", "true");
+  s.textContent = el.dataset.h;
+  el.replaceWith(s);
+}
+
+function gambar(src, nama, eager){
+  const huruf = esc(String(nama || "?").trim().charAt(0).toUpperCase());
+  if(!src) return '<span class="ph" aria-hidden="true">' + huruf + '</span>';
+  return '<img src="' + esc(src) + '" alt="' + esc(nama) + '" width="800" height="800"' +
+    (eager ? ' fetchpriority="high"' : ' loading="lazy"') +
+    ' decoding="async" referrerpolicy="no-referrer" data-h="' + huruf + '" onerror="gagalFoto(this)">';
+}
+
+function tombolForm(kunci){
+  const k = KATEGORI[kunci];
+  if(k.tipe === "info") return "";
+  const sewa = k.tipe === "sewa";
+  if(adaHttp(k.formUrl)){
+    return '<a class="btn btn-red" href="' + esc(k.formUrl) + '" target="_blank" rel="noopener">' +
+      (sewa ? "Ajukan sewa lewat Google Form" : "Pesan (PO) lewat Google Form") + '</a>';
+  }
+  return '<button class="btn btn-red" type="button" disabled>' + (sewa ? "Form sewa segera dibuka" : "Form PO segera dibuka") + '</button>';
+}
+
+function tombolPJ(kunci, nama){
+  const k = KATEGORI[kunci];
+  const pesan = k.tipe === "info" ? "Halo Kak, saya ingin bertanya mengenai kerja sama sponsorship atau partnership dengan HIMATHRIK."
+    : k.tipe === "sewa" ? "Halo Kak, saya ingin menyewa " + nama + ". Apakah masih tersedia?"
+    : "Halo Kak, saya ingin bertanya mengenai pemesanan " + nama + ".";
+  const href = waLink(k.pj.wa, pesan);
+  if(href) return '<a class="btn btn-line" href="' + href + '" target="_blank" rel="noopener">Hubungi contact person</a>';
+  return '<button class="btn btn-line" type="button" disabled>Contact person belum tersedia</button>';
+}
+
+const PANAH = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function subKartu(kunci, p){
+  return kunci === "inventarisasi" ? esc(hargaSewa(p.harga_sewa)) : esc(rupiah(p.harga));
+}
+
+function kartu(kunci, p, denganKategori){
+  const sub = (denganKategori ? esc(KATEGORI[kunci].nama) + " · " : "") + subKartu(kunci, p);
+  return '<a class="pcard" href="#/produk/' + kunci + '/' + encodeURIComponent(p._slug) + '">' +
+    '<div class="pimg">' + gambar(p.foto, p.nama) + '</div>' +
+    '<div class="pbar"><div><h3 class="pname">' + esc(p.nama) + '</h3><span class="psub">' + sub + '</span></div>' +
+    '<span class="go">' + PANAH + '</span></div></a>';
+}
+
+function semuaItem(){
+  const hasil = [];
+  ITEM.forEach(function(k){ DATA[k].forEach(function(p){ hasil.push({ k: k, p: p }); }); });
+  return hasil;
+}
+
+function chips(aktif, denganSemua){
+  const daftar = (denganSemua ? [["semua", "Semua"]] : []).concat(
+    ITEM.concat(["sponsor"]).map(function(k){ return [k, KATEGORI[k].nama]; })
+  );
+  return '<nav class="chips" aria-label="Kategori katalog">' + daftar.map(function(d){
+    return '<a href="#/katalog/' + d[0] + '"' + (d[0] === aktif ? ' aria-current="page"' : "") + '>' + esc(d[1]) + '</a>';
+  }).join("") + '</nav>';
+}
+
+function halamanBeranda(){
+  const unggulan = [];
+  GRUP_PO.forEach(function(k){
+    DATA[k].filter(function(p){ return p.unggulan; }).forEach(function(p){ unggulan.push(kartu(k, p, true)); });
+  });
+
+  $app.innerHTML =
+  '<div class="wrap hero"><div class="hero-grid">' +
+    '<div>' +
+      '<h1>Katalog resmi <span>HIMATHRIK</span></h1>' +
+      '<p>Lihat produk himpunan, inventaris yang bisa disewa, dan paket sponsorship. Pilih satu item untuk melihat detail dan cara memesan.</p>' +
+    '</div>' +
+    '<div class="arch"><img src="logo.png" alt="Logo HIMATHRIK" width="640" height="640" fetchpriority="high" onerror="this.outerHTML=\'<div class=fallback>HIMATHRIK</div>\'"></div>' +
+  '</div></div>' +
+  (unggulan.length ?
+    '<section class="sec"><div class="wrap">' +
+      '<div class="sec-head"><h2>Pilihan dari katalog</h2><p>Semua produk dipesan lewat pre-order.</p></div>' +
+      '<div class="pgrid">' + unggulan.join("") + '</div>' +
+      '<div class="more"><a class="btn btn-line" href="#/katalog">Buka katalog lengkap</a></div>' +
+    '</div></section>' : "") +
+  '<section class="sec"><div class="wrap">' +
+    '<div class="sec-head"><h2>Telusuri kategori</h2>' +
+      (unggulan.length ? "" : '<p>Pilih kategori untuk melihat isi katalog.</p>') + '</div>' +
+    chips("", false) +
+    '<p class="how" style="margin-top:28px">Ingin mendukung kegiatan himpunan sebagai sponsor atau partner? <a href="#/katalog/sponsor" style="color:var(--navy);font-weight:700;text-decoration:underline">Lihat paket sponsorship</a>.</p>' +
+  '</div></section>';
+}
+
+function infoCara(k){
+  return k.tipe === "po" ? "Semua produk di kategori ini dipesan lewat pre-order (PO). Pilih produk untuk melihat detail dan membuka formulir pemesanan."
+    : k.tipe === "sewa" ? "Aset di bawah ini disewakan, bukan dijual. Pilih aset untuk melihat detail dan mengajukan sewa."
+    : "";
+}
+
+function halamanKatalog(kunci){
+  const semua = kunci === "semua";
+  let isi;
+  if(kunci === "sponsor"){
+    isi = viewSponsor();
+  } else {
+    const k = semua ? null : KATEGORI[kunci];
+    const items = semua ? semuaItem().map(function(x){ return kartu(x.k, x.p, true); })
+      : DATA[kunci].map(function(p){ return kartu(kunci, p, false); });
+    isi = '<div class="sec-head"><h2>' + esc(semua ? "Semua item" : k.nama) + '</h2>' +
+      '<p>' + esc(semua ? "Produk himpunan dan inventaris yang bisa disewa." : k.deskripsi) + '</p></div>' +
+      (!semua && infoCara(k) ? '<p class="how">' + infoCara(k) + '</p>' : "") +
+      '<div class="pgrid">' + (items.join("") ||
+        '<p class="empty">Belum ada item di kategori ini. Silakan cek lagi nanti.</p>') + '</div>';
+  }
+  $app.innerHTML =
+  '<div class="wrap page-head">' +
+    '<h1>Katalog</h1>' +
+    '<p>Pilih kategori, lalu pilih item untuk melihat detailnya.</p>' +
+  '</div>' +
+  '<div class="wrap" style="margin-top:16px">' + chips(kunci, true) + '</div>' +
+  '<section class="sec s-sec"><div class="wrap">' + isi + '</div></section>';
+  document.title = (semua ? "Katalog" : KATEGORI[kunci].nama + " | Katalog") + " | HIMATHRIK";
+}
+
+function sel(v){
+  const t = String(v == null ? "" : v).trim();
+  if(t === "✓" || t.toLowerCase() === "ya") return '<span aria-hidden="true">✓</span><span class="sr">ya</span>';
+  if(t === "" || t === "-") return '<span aria-hidden="true">-</span><span class="sr">tidak ada</span>';
+  return esc(t);
+}
+
+function judulKolom(k){
+  return k.charAt(0).toUpperCase() + k.slice(1).replace(/_/g, " ");
+}
+
+function tabelPaket(rows, keterangan){
+  if(!rows.length) return "";
+  const keys = Object.keys(rows[0]).filter(function(k){ return k !== "tampil"; });
+  const first = keys[0];
+  const tiers = keys.slice(1);
+
+  const desk = '<div class="tbl-desk"><table><caption class="sr">' + esc(keterangan) + '</caption><thead><tr>' +
+    '<th scope="col">' + esc(judulKolom(first)) + '</th>' +
+    tiers.map(function(t){ return '<th scope="col">' + esc(judulKolom(t)) + '</th>'; }).join("") +
+    '</tr></thead><tbody>' +
+    rows.map(function(r){
+      return '<tr' + (/nominal/i.test(r[first]) ? ' class="nominal"' : "") + '><th scope="row">' + esc(r[first]) + '</th>' +
+        tiers.map(function(t){ return '<td>' + sel(r[t]) + '</td>'; }).join("") + '</tr>';
+    }).join("") + '</tbody></table></div>';
+
+  const mob = '<div class="tbl-mob">' + tiers.map(function(t){
+    const baris = rows.map(function(r){ return { l: String(r[first]), v: String(r[t] == null ? "" : r[t]).trim() }; });
+    const nominal = baris.filter(function(b){ return /nominal/i.test(b.l); })[0];
+    const lain = baris.filter(function(b){ return b !== nominal && b.v && b.v !== "-"; });
+    return '<article class="tier"><h4>' + esc(judulKolom(t)) + '</h4>' +
+      (nominal && nominal.v ? '<p class="nom">' + esc(nominal.v) + '</p>' : "") +
+      '<ul>' + (lain.map(function(b){
+        return '<li><span>' + esc(b.l) + '</span><b>' + esc(b.v === "✓" || b.v.toLowerCase() === "ya" ? "Termasuk" : b.v) + '</b></li>';
+      }).join("") || '<li><span>Tidak ada rincian</span></li>') + '</ul></article>';
+  }).join("") + '</div>';
+
+  return desk + mob;
+}
+
+function viewSponsor(){
+  const k = KATEGORI.sponsor;
+  const benefit = DATA.sponsor_benefit, syarat = DATA.sponsor_syarat;
+  const kosong = !benefit.length && !DATA.sponsor_paket.length && !DATA.sponsor_partner.length && !syarat.length;
+
+  const kelompok = [];
+  benefit.forEach(function(b){ if(kelompok.indexOf(b.kelompok) === -1) kelompok.push(b.kelompok); });
+  const htmlBenefit = kelompok.map(function(g){
+    return '<div><h4>Keuntungan ' + esc(String(g).toLowerCase()) + '</h4><ul class="bullets">' +
+      benefit.filter(function(b){ return b.kelompok === g; }).map(function(b){ return '<li>' + esc(b.isi) + '</li>'; }).join("") +
+      '</ul></div>';
+  }).join("");
+
+  const aturan = syarat.filter(function(s){ return String(s.jenis).toLowerCase() !== "catatan"; });
+  const catatan = syarat.filter(function(s){ return String(s.jenis).toLowerCase() === "catatan"; });
+
+  return '<div class="sec-head"><h2>Sponsorship dan partnership</h2><p>' + esc(k.deskripsi) + '</p></div>' +
+    '<div class="dbtns" style="margin-top:0">' + tombolPJ("sponsor", "") + '</div>' +
+    '<p class="pj">Contact person: ' + esc(k.pj.nama) + '</p>' +
+    (kosong ? '<p class="empty">Informasi sponsorship belum diisi. Hubungi contact person untuk penawaran terbaru.</p>' : "") +
+    (htmlBenefit ? '<h3>Keuntungan bagi sponsor</h3><div class="two">' + htmlBenefit + '</div>' : "") +
+    (DATA.sponsor_paket.length ? '<h3>Paket sponsorship</h3>' + tabelPaket(DATA.sponsor_paket, "Paket sponsorship") : "") +
+    (DATA.sponsor_partner.length ? '<h3>Paket partnership</h3>' + tabelPaket(DATA.sponsor_partner, "Paket partnership") +
+      catatan.map(function(c){ return '<p class="catatan">' + esc(c.isi) + '</p>'; }).join("") : "") +
+    (aturan.length ? '<h3>Syarat dan ketentuan</h3><ol class="bullets">' + aturan.map(function(s){ return '<li>' + esc(s.isi) + '</li>'; }).join("") + '</ol>' : "");
+}
+
+function halamanDetail(kunci, slug){
+  const k = KATEGORI[kunci];
+  const p = k && ITEM.indexOf(kunci) !== -1 ? DATA[kunci].filter(function(x){ return x._slug === slug; })[0] : null;
+  if(!p){
+    $app.innerHTML = '<div class="state"><h1>Item tidak ditemukan</h1><p>Item ini mungkin sudah tidak ada di katalog.</p>' +
+      '<a class="btn btn-red" href="#/katalog">Kembali ke katalog</a></div>';
+    document.title = "Item tidak ditemukan | HIMATHRIK";
+    return;
+  }
+  const sewa = k.tipe === "sewa";
+  const harga = sewa ? esc(hargaSewa(p.harga_sewa)) : esc(rupiah(p.harga));
+  const meta = [];
+  if(sewa){
+    if(p.jumlah !== "" && p.jumlah != null) meta.push("<b>Jumlah:</b> " + esc(p.jumlah) + " unit");
+    if(p.kondisi) meta.push("<b>Kondisi:</b> " + esc(p.kondisi));
+    if(p.ketentuan) meta.push("<b>Ketentuan:</b> " + esc(p.ketentuan));
+  } else {
+    if(p.ukuran) meta.push("<b>Ukuran:</b> " + esc(p.ukuran));
+    if(p.ukuran_besar) meta.push("<b>Ukuran besar:</b> " + esc(p.ukuran_besar) + (Number(p.tambahan_ukuran_besar) ? " (tambah " + esc(rupiah(p.tambahan_ukuran_besar)) + ")" : ""));
+    if(p.bahan) meta.push("<b>Bahan:</b> " + esc(p.bahan));
+  }
+
+  $app.innerHTML =
+  '<div class="wrap page-head"><div class="crumb"><a href="#/">Beranda</a> / <a href="#/katalog">Katalog</a> / <a href="#/katalog/' + kunci + '">' + esc(k.nama) + '</a> / ' + esc(p.nama) + '</div></div>' +
+  '<div class="wrap detail">' +
+    '<div class="dphoto"><div class="box">' + gambar(p.foto, p.nama, true) + '</div></div>' +
+    '<div class="dinfo">' +
+      '<span class="k">' + esc(p.jenis || k.nama) + '</span>' +
+      '<h1>' + esc(p.nama) + '</h1>' +
+      '<div class="dprice">' + harga + '</div>' +
+      (p.deskripsi ? '<p class="ddesc">' + esc(p.deskripsi) + '</p>' : "") +
+      (meta.length ? '<div class="dmeta">' + meta.map(function(m){ return '<span>' + m + '</span>'; }).join("") + '</div>' : "") +
+      '<div class="dbtns">' + tombolForm(kunci) + tombolPJ(kunci, p.nama) + '</div>' +
+      '<p class="pj">Contact person: ' + esc(k.pj.nama) + '</p>' +
+    '</div>' +
+  '</div>';
+  document.title = p.nama + " | " + k.nama + " | HIMATHRIK";
+}
+
+function rute(){
+  const h = location.hash.replace(/^#\/?/, "").split("/");
+  const a = h[0], b = h[1], c = h[2];
+  if(!a) return { v: "beranda" };
+  if(a === "katalog") return { v: "katalog", k: (b && (KATEGORI[b] || b === "semua")) ? b : "semua" };
+  if(a === "produk") return { v: "detail", k: b, s: decodeURIComponent(c || "") };
+  if(KATEGORI[a]) return { v: "katalog", k: a };
+  return { v: "beranda" };
+}
+
+function render(jaga){
+  const r = rute();
+  tutupMenu();
+  document.title = "Katalog HIMATHRIK";
+  document.querySelectorAll("#nav a").forEach(function(a){
+    const aktif = (a.dataset.nav === "beranda" && r.v === "beranda") || (a.dataset.nav === "katalog" && r.v !== "beranda");
+    if(aktif) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+
+  if(status === "memuat"){
+    $app.innerHTML = '<div class="state" role="status"><div class="spin"></div>Memuat katalog...</div>';
+    return;
+  }
+  if(status === "gagal"){
+    $app.innerHTML = '<div class="state"><h1>Data belum bisa dimuat</h1><p>Periksa koneksi internet Anda, lalu coba lagi.</p>' +
+      '<button class="btn btn-red" type="button" onclick="ambil(true)">Coba lagi</button></div>';
+    return;
+  }
+
+  if(r.v === "detail") halamanDetail(r.k, r.s);
+  else if(r.v === "katalog") halamanKatalog(r.k);
+  else halamanBeranda();
+  if(!jaga) window.scrollTo(0, 0);
+}
+
+function tutupMenu(){
+  $nav.classList.remove("open");
+  $menuBtn.setAttribute("aria-expanded", "false");
+}
+
+$menuBtn.addEventListener("click", function(){
+  const buka = !$nav.classList.contains("open");
+  $nav.classList.toggle("open", buka);
+  $menuBtn.setAttribute("aria-expanded", String(buka));
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && $nav.classList.contains("open")){ tutupMenu(); $menuBtn.focus(); }
+});
+
+function terapkan(json){
+  const set = json.pengaturan || {};
+  Object.keys(KATEGORI).forEach(function(k){
+    const s = set[k];
+    if(!s) return;
+    const c = KATEGORI[k];
+    if(s.nama) c.nama = String(s.nama);
+    if(s.deskripsi) c.deskripsi = String(s.deskripsi);
+    c.formUrl = s.form_url ? String(s.form_url).trim() : "";
+    if(s.pj_nama) c.pj.nama = String(s.pj_nama);
+    c.pj.wa = s.pj_wa ? String(s.pj_wa) : "";
+  });
+  const d = json.data || {};
+  ITEM.forEach(function(k){
+    DATA[k] = (d[k] || []).map(function(x){
+      const o = Object.assign({}, x);
+      o.unggulan = String(x.unggulan || "").trim().toUpperCase() === "YA";
+      return o;
+    });
+    beriSlug(DATA[k]);
+  });
+  SPONSOR.forEach(function(k){ DATA[k] = d[k] || []; });
+}
+
+async function ambil(manual){
+  if(!API_URL){
+    ITEM.concat(SPONSOR).forEach(function(k){
+      DATA[k] = DEMO[k].map(function(x){ return Object.assign({}, x); });
+      if(ITEM.indexOf(k) !== -1){ DATA[k].forEach(function(p){ p.unggulan = !!p.unggulan; }); beriSlug(DATA[k]); }
+    });
+    document.getElementById("demo").hidden = false;
+    status = "siap";
+    render(true);
+    return;
+  }
+  if(manual){ status = "memuat"; render(); }
+  try{
+    const r = await fetch(API_URL);
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const teks = await r.text();
+    const json = JSON.parse(teks);
+    if(teks === teksTerakhir && status === "siap") return;
+    terapkan(json);
+    teksTerakhir = teks;
+    try{ localStorage.setItem(CACHE_KEY, teks); }catch(e){}
+    status = "siap";
+    render(true);
+  }catch(e){
+    if(status !== "siap"){ status = "gagal"; render(); }
+  }
+}
+
+function mulai(){
+  document.getElementById("tahun").textContent = new Date().getFullYear();
+  if(API_URL){
+    try{
+      const c = localStorage.getItem(CACHE_KEY);
+      if(c){ terapkan(JSON.parse(c)); teksTerakhir = c; status = "siap"; }
+    }catch(e){}
+  }
+  render();
+  ambil();
+  setInterval(function(){ if(!document.hidden) ambil(); }, REFRESH_MS);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) ambil(); });
+}
+
+window.addEventListener("hashchange", function(){ render(false); });
+mulai();
+
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
