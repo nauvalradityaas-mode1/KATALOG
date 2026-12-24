@@ -75,7 +75,7 @@ header.scrolled{box-shadow:0 10px 24px -14px rgba(29,78,110,.45)}
 h1{font-size:clamp(30px,5vw,50px);line-height:1.15;font-weight:800;color:var(--navy);letter-spacing:-.01em}
 h1 span{color:var(--red)}
 .hero p{color:var(--muted);font-size:17px;max-width:500px;margin-top:16px}
-.arch{background:linear-gradient(155deg,#fff 0%,var(--tint) 48%,var(--tint2) 100%);border-radius:50% 50% 32px 32px / 38% 38% 32px 32px;aspect-ratio:4/5;display:grid;place-items:center;padding:12% 14%;max-width:400px;width:100%;justify-self:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -24px 40px -24px rgba(29,78,110,.22),0 2px 4px rgba(27,37,48,.05),0 34px 60px -26px rgba(29,78,110,.5)}
+.arch{background:linear-gradient(155deg,#fff 0%,var(--tint) 48%,var(--tint2) 100%);border-radius:50% / 38%;aspect-ratio:4/5;display:grid;place-items:center;padding:12% 13%;max-width:400px;width:100%;justify-self:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -24px 40px -24px rgba(29,78,110,.22),0 2px 4px rgba(27,37,48,.05),0 34px 60px -26px rgba(29,78,110,.5)}
 .arch img{width:100%;height:auto;filter:drop-shadow(0 12px 14px rgba(29,78,110,.3))}
 .arch .fallback{font-size:30px;font-weight:800;color:var(--navy)}
 .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease)}
@@ -167,6 +167,28 @@ ol.bullets{list-style:decimal}
 .tier ul{display:grid;gap:6px;font-size:14px}
 .tier li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:6px}
 .tier li b{white-space:nowrap}
+.tbl-desk.inv th,.tbl-desk.inv td{padding:12px 12px;vertical-align:middle}
+.tbl-desk.inv tbody th{width:18%}
+.tbl-desk.inv td.kiri{text-align:left;max-width:280px}
+.tbl-desk.inv td.harga{white-space:nowrap;font-weight:700;color:var(--navy)}
+.tbl-desk.inv tbody th a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.ifoto{position:relative;width:72px;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;margin:0 auto}
+.ifoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ifoto .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:28px}
+.habis{font-weight:700;color:var(--red)}
+.tbl-mob.inv{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.icard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:var(--r-card);padding:14px;background:linear-gradient(180deg,#fff,#FBFCFD);box-shadow:var(--sh1)}
+.icard .ifoto{width:96px;margin:0}
+.icard h4{font-size:16px;margin:0 0 4px}
+.icard h4 a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.icard p{font-size:14px;color:var(--muted);margin-bottom:8px}
+.icard dl{display:grid;gap:4px;font-size:14px}
+.icard dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:4px}
+.icard dt{color:var(--muted)}
+.icard dd{font-weight:600;text-align:right}
+.pj+.tbl-desk,.pj+.tbl-mob{margin-top:20px}
+.surel{color:var(--navy);font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+@media(max-width:420px){.icard{grid-template-columns:minmax(0,1fr)}.icard .ifoto{width:100%;max-width:160px}}
 .catatan{margin-top:14px;font-size:14px;color:var(--muted);max-width:720px}
 
 .state{text-align:center;padding:90px var(--gut);color:var(--muted)}
@@ -183,7 +205,8 @@ footer{background:var(--navy);color:#E6EEF4;margin-top:56px;padding:44px 0 24px;
 .foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
 footer h2{color:#fff;font-size:16px;margin-bottom:8px}
 footer p{font-size:14px;max-width:420px}
-.ig{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;padding:8px 16px;border:1.5px solid rgba(255,255,255,.4);border-radius:var(--r-ctl);color:#fff;font-weight:700;font-size:14px;transition:background .2s,transform .25s var(--ease)}
+.sosmed{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ig{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1.5px solid rgba(255,255,255,.4);border-radius:var(--r-ctl);color:#fff;font-weight:700;font-size:14px;transition:background .2s,transform .25s var(--ease)}
 .ig:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
 .flinks{columns:2;font-size:14px}
 .flinks a{display:block;padding:6px 0}
@@ -259,10 +282,20 @@ footer p{font-size:14px;max-width:420px}
       <div>
         <h2>HIMATHRIK</h2>
         <p>Himpunan Mahasiswa Teknologi Hasil Perikanan, Fakultas Perikanan dan Ilmu Kelautan, Universitas Brawijaya.</p>
+        <div class="sosmed">
         <a class="ig" href="https://www.instagram.com/himathrik/" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg>
           Instagram @himathrik
         </a>
+        <a class="ig" href="https://www.tiktok.com/@himathrikfpikub" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.7 3.7 3.9v3.1a7.4 7.4 0 0 1-3.6-1.1v6.3a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.2a2.8 2.8 0 1 0 1.9 2.6V3h3z"/></svg>
+          TikTok @himathrikfpikub
+        </a>
+        <a class="ig" href="mailto:himathrikofficial@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M4 7.5l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          himathrikofficial@gmail.com
+        </a>
+        </div>
       </div>
       <nav aria-label="Kategori katalog">
         <h2>Katalog</h2>
@@ -287,6 +320,7 @@ const API_URL = "https://catalog.nauvalradityaa.workers.dev/";
 // Alamat cadangan: URL Apps Script (berakhiran /exec). Dipakai jika alamat utama gagal. Boleh kosong.
 const API_CADANGAN = "https://script.google.com/macros/s/AKfycbwLE4iWRH3B-lhWY-NS2P_kU3tMjPUZd2vuewaPEc_pnegRrH4JRoVtz1ZH1-0hRWQg/exec";
 
+const EMAIL = "himathrikofficial@gmail.com";
 const REFRESH_MS = 30000;
 const CACHE_KEY = "katalog_himathrik_v2";
 
@@ -311,7 +345,10 @@ const DEMO = {
     { nama: "Pin Himpunan", jenis: "Pin", harga: 10000, deskripsi: "Contoh data pin.", foto: "" }
   ],
   aksesoris: [{ nama: "Lanyard Himpunan", jenis: "Lanyard", harga: 15000, deskripsi: "Contoh data lanyard.", foto: "", unggulan: true }],
-  inventarisasi: [{ nama: "Proyektor", jumlah: 2, kondisi: "Baik", harga_sewa: "Rp50.000 / hari", deskripsi: "Contoh data inventaris.", ketentuan: "", foto: "" }],
+  inventarisasi: [
+    { nama: "Proyektor", deskripsi: "Contoh data inventaris.", jumlah_total: 2, jumlah_tersedia: 1, kondisi: "Baik", harga_sewa_per_hari: 50000, foto: "" },
+    { nama: "Speaker portabel", deskripsi: "Contoh data inventaris.", jumlah_total: 1, jumlah_tersedia: 0, kondisi: "Baik", harga_sewa_per_hari: 30000, foto: "" }
+  ],
   sponsor_benefit: [{ kelompok: "Umum", isi: "Contoh keuntungan umum." }, { kelompok: "Spesifik", isi: "Contoh keuntungan spesifik." }],
   sponsor_paket: [
     { penawaran: "Logo pada poster", platinum: "✓", gold: "✓" },
@@ -348,8 +385,31 @@ function rupiah(n){
 }
 
 function hargaSewa(v){
-  if(typeof v === "number") return "Rp" + v.toLocaleString("id-ID");
+  if(typeof v === "number") return "Rp" + v.toLocaleString("id-ID") + " / hari";
   return v ? String(v) : "Hubungi contact person";
+}
+
+function angka(v){
+  const n = Number(v);
+  return v === "" || v == null || isNaN(n) ? null : n;
+}
+
+// Kolom lama (jumlah, harga_sewa) tetap terbaca agar sheet lama tidak rusak.
+function pilih(a, b){ return a !== "" && a != null ? a : b; }
+function totalUnit(p){ return angka(pilih(p.jumlah_total, p.jumlah)); }
+function tersediaUnit(p){ return angka(p.jumlah_tersedia); }
+function hargaHari(p){ return hargaSewa(pilih(p.harga_sewa_per_hari, p.harga_sewa)); }
+
+function htmlTersedia(p){
+  const t = tersediaUnit(p);
+  if(t === null) return '<span aria-hidden="true">-</span><span class="sr">belum diisi</span>';
+  if(t <= 0) return '<span class="habis">Habis</span>';
+  return esc(t);
+}
+
+function htmlTotal(p){
+  const t = totalUnit(p);
+  return t === null ? '<span aria-hidden="true">-</span><span class="sr">belum diisi</span>' : esc(t);
 }
 
 function slugify(s){
@@ -463,12 +523,21 @@ function tombolForm(kunci){
   return '<button class="btn btn-red" type="button" disabled>' + (sewa ? "Form sewa segera dibuka" : "Form PO segera dibuka") + '</button>';
 }
 
+// Pesan pembuka ke contact person. Bagian dalam tanda kurung diisi sendiri oleh pengirim.
+function pesanPJ(k, nama){
+  const sapa = "Halo kak, perkenalkan saya (nama lengkap) dari prodi (nama prodi) angkatan (tahun angkatan). ";
+  if(k.tipe === "info"){
+    return "Halo kak, perkenalkan saya (nama lengkap) dari (nama instansi atau perusahaan). Saya ingin bertanya tentang kerja sama sponsorship atau partnership dengan HIMATHRIK.";
+  }
+  if(k.tipe === "sewa"){
+    return sapa + (nama ? "Saya ingin menyewa " + nama + ". Apakah masih tersedia?" : "Saya ingin bertanya tentang penyewaan inventaris HIMATHRIK.");
+  }
+  return sapa + "Saya ingin bertanya tentang pemesanan " + nama + ".";
+}
+
 function tombolPJ(kunci, nama){
   const k = KATEGORI[kunci];
-  const pesan = k.tipe === "info" ? "Halo Kak, saya ingin bertanya mengenai kerja sama sponsorship atau partnership dengan HIMATHRIK."
-    : k.tipe === "sewa" ? "Halo Kak, saya ingin menyewa " + nama + ". Apakah masih tersedia?"
-    : "Halo Kak, saya ingin bertanya mengenai pemesanan " + nama + ".";
-  const href = waLink(k.pj.wa, pesan);
+  const href = waLink(k.pj.wa, pesanPJ(k, nama));
   if(href) return '<a class="btn btn-line" href="' + href + '" target="_blank" rel="noopener">Hubungi contact person</a>';
   return '<button class="btn btn-line" type="button" disabled>Contact person belum tersedia</button>';
 }
@@ -476,7 +545,7 @@ function tombolPJ(kunci, nama){
 const PANAH = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function subKartu(kunci, p){
-  return kunci === "inventarisasi" ? esc(hargaSewa(p.harga_sewa)) : esc(rupiah(p.harga));
+  return kunci === "inventarisasi" ? esc(hargaHari(p)) : esc(rupiah(p.harga));
 }
 
 function kartu(kunci, p, denganKategori){
@@ -532,8 +601,50 @@ function halamanBeranda(){
 
 function infoCara(k){
   return k.tipe === "po" ? "Semua produk di kategori ini dipesan lewat pre-order (PO). Pilih produk untuk melihat detail dan membuka formulir pemesanan."
-    : k.tipe === "sewa" ? "Aset di bawah ini disewakan, bukan dijual. Pilih aset untuk melihat detail dan mengajukan sewa."
+    : k.tipe === "sewa" ? "Aset di bawah ini disewakan, bukan dijual. Pilih aset untuk melihat detail dan mengajukan sewa. Kembalikan aset tepat waktu. Keterlambatan kena denda sesuai tarif yang berlaku. Penyewa menanggung kerusakan yang terjadi selama masa sewa."
     : "";
+}
+
+function tautItem(kunci, p){
+  return '<a href="#/produk/' + kunci + '/' + encodeURIComponent(p._slug) + '">' + esc(p.nama) + '</a>';
+}
+
+function tabelInventaris(kunci){
+  const list = DATA[kunci];
+  const k = KATEGORI[kunci];
+  const head = '<div class="sec-head"><h2>' + esc(k.nama) + '</h2><p>' + esc(k.deskripsi) + '</p></div>' +
+    '<p class="how">' + infoCara(k) + '</p>' +
+    '<div class="dbtns" style="margin-top:0">' + tombolForm(kunci) + tombolPJ(kunci, "") + '</div>' +
+    '<p class="pj">Contact person: ' + esc(k.pj.nama) + '</p>';
+  if(!list.length) return head + '<p class="empty">Belum ada inventaris yang terdaftar. Silakan cek lagi nanti.</p>';
+
+  const desk = '<div class="tbl-desk inv"><table><caption class="sr">Daftar inventaris himpunan yang dapat disewa</caption><thead><tr>' +
+    ["Nama barang", "Deskripsi", "Jumlah total", "Jumlah tersedia", "Kondisi", "Harga sewa per hari", "Foto barang"].map(function(h){
+      return '<th scope="col">' + h + '</th>';
+    }).join("") + '</tr></thead><tbody>' +
+    list.map(function(p){
+      return '<tr><th scope="row">' + tautItem(kunci, p) + '</th>' +
+        '<td class="kiri">' + (p.deskripsi ? esc(p.deskripsi) : '<span aria-hidden="true">-</span><span class="sr">belum diisi</span>') + '</td>' +
+        '<td>' + htmlTotal(p) + '</td>' +
+        '<td>' + htmlTersedia(p) + '</td>' +
+        '<td>' + (p.kondisi ? esc(p.kondisi) : '<span aria-hidden="true">-</span><span class="sr">belum diisi</span>') + '</td>' +
+        '<td class="harga">' + esc(hargaHari(p)) + '</td>' +
+        '<td><div class="ifoto">' + gambar(daftarFoto(p.foto)[0], p.nama) + '</div></td></tr>';
+    }).join("") + '</tbody></table></div>';
+
+  const mob = '<div class="tbl-mob inv">' + list.map(function(p){
+    return '<article class="icard"><div class="ifoto">' + gambar(daftarFoto(p.foto)[0], p.nama) + '</div>' +
+      '<div class="ibody"><h4>' + tautItem(kunci, p) + '</h4>' +
+      (p.deskripsi ? '<p>' + esc(p.deskripsi) + '</p>' : "") +
+      '<dl>' +
+        '<div><dt>Jumlah total</dt><dd>' + htmlTotal(p) + '</dd></div>' +
+        '<div><dt>Jumlah tersedia</dt><dd>' + htmlTersedia(p) + '</dd></div>' +
+        '<div><dt>Kondisi</dt><dd>' + (p.kondisi ? esc(p.kondisi) : "-") + '</dd></div>' +
+        '<div><dt>Harga sewa per hari</dt><dd>' + esc(hargaHari(p)) + '</dd></div>' +
+      '</dl></div></article>';
+  }).join("") + '</div>';
+
+  return head + desk + mob;
 }
 
 function halamanKatalog(kunci){
@@ -541,6 +652,8 @@ function halamanKatalog(kunci){
   let isi;
   if(kunci === "sponsor"){
     isi = viewSponsor();
+  } else if(kunci === "inventarisasi"){
+    isi = tabelInventaris(kunci);
   } else {
     const k = semua ? null : KATEGORI[kunci];
     const items = semua ? semuaItem().map(function(x){ return kartu(x.k, x.p, true); })
@@ -619,7 +732,7 @@ function viewSponsor(){
 
   return '<div class="sec-head"><h2>Sponsorship dan partnership</h2><p>' + esc(k.deskripsi) + '</p></div>' +
     '<div class="dbtns" style="margin-top:0">' + tombolPJ("sponsor", "") + '</div>' +
-    '<p class="pj">Contact person: ' + esc(k.pj.nama) + '</p>' +
+    '<p class="pj">Contact person: ' + esc(k.pj.nama) + '. Surel resmi: <a class="surel" href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>' +
     (kosong ? '<p class="empty">Informasi sponsorship belum diisi. Hubungi contact person untuk penawaran terbaru.</p>' : "") +
     (htmlBenefit ? '<h3>Keuntungan bagi sponsor</h3><div class="two">' + htmlBenefit + '</div>' : "") +
     (DATA.sponsor_paket.length ? '<h3>Paket sponsorship</h3>' + tabelPaket(DATA.sponsor_paket, "Paket sponsorship") : "") +
@@ -638,10 +751,11 @@ function halamanDetail(kunci, slug){
     return;
   }
   const sewa = k.tipe === "sewa";
-  const harga = sewa ? esc(hargaSewa(p.harga_sewa)) : esc(rupiah(p.harga));
+  const harga = sewa ? esc(hargaHari(p)) : esc(rupiah(p.harga));
   const meta = [];
   if(sewa){
-    if(p.jumlah !== "" && p.jumlah != null) meta.push("<b>Jumlah:</b> " + esc(p.jumlah) + " unit");
+    if(totalUnit(p) !== null) meta.push("<b>Jumlah total:</b> " + esc(totalUnit(p)) + " unit");
+    if(tersediaUnit(p) !== null) meta.push("<b>Tersedia:</b> " + (tersediaUnit(p) <= 0 ? "Habis" : esc(tersediaUnit(p)) + " unit"));
     if(p.kondisi) meta.push("<b>Kondisi:</b> " + esc(p.kondisi));
     if(p.ketentuan) meta.push("<b>Ketentuan:</b> " + esc(p.ketentuan));
   } else {
@@ -671,7 +785,7 @@ function halamanDetail(kunci, slug){
 function animasi(aktif){
   if(pengamat){ pengamat.disconnect(); pengamat = null; }
   if(!aktif || !gerakOK || !("IntersectionObserver" in window)) return;
-  const daftar = $app.querySelectorAll(".hero-grid > *, .page-head, .sec-head, .chips, .pcard, .tier, .dphoto, .dinfo, .s-sec h3, .tbl-desk, .two, .more");
+  const daftar = $app.querySelectorAll(".hero-grid > *, .page-head, .sec-head, .chips, .pcard, .tier, .icard, .dphoto, .dinfo, .s-sec h3, .tbl-desk, .two, .more");
   pengamat = new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add("in"); pengamat.unobserve(e.target); }
