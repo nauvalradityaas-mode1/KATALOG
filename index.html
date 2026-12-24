@@ -281,10 +281,13 @@ footer p{font-size:14px;max-width:420px}
 </footer>
 
 <script>
-// Tempel URL web app Apps Script (berakhiran /exec). Kosong berarti mode contoh.
-const API_URL = "https://script.google.com/macros/s/AKfycbwLE4iWRH3B-lhWY-NS2P_kU3tMjPUZd2vuewaPEc_pnegRrH4JRoVtz1ZH1-0hRWQg/exec";
+// Alamat data utama. Isi dengan alamat Cloudflare Worker (berakhiran workers.dev).
+// Jika belum memakai Worker, isi dengan URL Apps Script (berakhiran /exec). Kosong berarti mode contoh.
+const API_URL = "https://catalog.nauvalradityaa.workers.dev/";
+// Alamat cadangan: URL Apps Script (berakhiran /exec). Dipakai jika alamat utama gagal. Boleh kosong.
+const API_CADANGAN = "https://script.google.com/macros/s/AKfycbwLE4iWRH3B-lhWY-NS2P_kU3tMjPUZd2vuewaPEc_pnegRrH4JRoVtz1ZH1-0hRWQg/exec";
 
-const REFRESH_MS = 60000;
+const REFRESH_MS = 30000;
 const CACHE_KEY = "katalog_himathrik_v2";
 
 // Nilai awal. Nama, deskripsi, link form, dan PJ ditimpa oleh sheet Pengaturan.
@@ -790,6 +793,16 @@ function terapkan(json){
   SPONSOR.forEach(function(k){ DATA[k] = d[k] || []; });
 }
 
+async function unduh(alamat){
+  const r = await fetch(alamat);
+  if(!r.ok) throw new Error("HTTP " + r.status);
+  const teks = await r.text();
+  const json = JSON.parse(teks);
+  return { teks: teks, json: json };
+}
+
+let gagalBeruntun = 0;
+
 async function ambil(manual){
   if(!API_URL){
     ITEM.concat(SPONSOR).forEach(function(k){
@@ -803,10 +816,15 @@ async function ambil(manual){
   }
   if(manual){ status = "memuat"; render(); }
   try{
-    const r = await fetch(API_URL);
-    if(!r.ok) throw new Error("HTTP " + r.status);
-    const teks = await r.text();
-    const json = JSON.parse(teks);
+    let hasil;
+    try{
+      hasil = await unduh(API_URL);
+    }catch(e){
+      if(!API_CADANGAN || API_CADANGAN === API_URL) throw e;
+      hasil = await unduh(API_CADANGAN);
+    }
+    gagalBeruntun = 0;
+    const teks = hasil.teks, json = hasil.json;
     if(teks === teksTerakhir && status === "siap") return;
     terapkan(json);
     teksTerakhir = teks;
@@ -814,8 +832,19 @@ async function ambil(manual){
     status = "siap";
     render(true);
   }catch(e){
+    gagalBeruntun++;
     if(status !== "siap"){ status = "gagal"; render(); }
   }
+}
+
+// Jeda 30 detik ditambah acak 0 sampai 5 detik agar ribuan pengunjung tidak menembak di detik yang sama.
+// Jika gagal berulang, jeda memanjang sampai 2 menit.
+function jadwalkan(){
+  const dasar = Math.min(REFRESH_MS * Math.pow(2, Math.min(gagalBeruntun, 2)), 120000);
+  setTimeout(function(){
+    if(!document.hidden) ambil();
+    jadwalkan();
+  }, dasar + Math.random() * 5000);
 }
 
 function mulai(){
@@ -828,7 +857,7 @@ function mulai(){
   }
   render();
   ambil();
-  setInterval(function(){ if(!document.hidden) ambil(); }, REFRESH_MS);
+  jadwalkan();
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) ambil(); });
 }
 
