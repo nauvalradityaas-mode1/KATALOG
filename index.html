@@ -123,9 +123,23 @@ h2{font-size:26px;font-weight:800;color:var(--navy);line-height:1.25}
 .detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center;padding-top:12px;padding-bottom:8px}
 .dphoto{position:relative;width:100%}
 .dphoto .box{position:relative;aspect-ratio:1/1;border-radius:32px;overflow:hidden;background:linear-gradient(160deg,#fff,var(--tint) 55%,var(--tint2));display:grid;place-items:center;box-shadow:0 0 0 1px rgba(29,78,110,.08),0 2px 4px rgba(27,37,48,.05),0 16px 30px -10px rgba(29,78,110,.32),0 48px 80px -36px rgba(29,78,110,.6)}
-.dphoto .box::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 38%),linear-gradient(0deg,rgba(27,37,48,.12) 0%,rgba(27,37,48,0) 28%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
-.dphoto img{width:100%;height:100%;object-fit:cover}
+.dphoto .box::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65)}
+.galeri{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.galeri::-webkit-scrollbar{display:none}
+.galeri:focus-visible{outline-offset:-4px;border-radius:inherit}
+.slide{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .dphoto .ph{font-size:96px}
+.gnav{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.94);color:var(--navy);display:grid;place-items:center;box-shadow:0 8px 16px -6px rgba(27,37,48,.5);transition:transform .25s var(--ease),opacity .2s}
+.gprev{left:12px}
+.gnext{right:12px}
+.gnav:hover:not(:disabled){transform:scale(1.08)}
+.gnav:disabled{opacity:.35;box-shadow:none}
+.gcount{position:absolute;top:14px;right:14px;z-index:2;background:rgba(27,37,48,.74);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px}
+.gdots{position:absolute;left:0;right:0;bottom:14px;z-index:2;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.gdots i{width:7px;height:7px;border-radius:50%;background:rgba(27,37,48,.4);box-shadow:0 0 0 1px rgba(255,255,255,.8);transition:width .3s var(--ease),background .3s}
+.gdots i.on{width:20px;border-radius:4px;background:var(--navy)}
+@media(hover:none){.gnav{display:none}}
 .dinfo .k{font-size:13px;font-weight:600;color:var(--muted)}
 .dinfo h1{font-size:clamp(28px,4.5vw,42px);margin:4px 0 8px}
 .dprice{font-size:24px;font-weight:800;color:var(--navy)}
@@ -380,6 +394,61 @@ function gambar(src, nama, eager){
     ' decoding="async" referrerpolicy="no-referrer" data-h="' + huruf + '" onerror="gagalFoto(this)">';
 }
 
+function daftarFoto(v){
+  return String(v == null ? "" : v).split(/[\s,]+/).filter(adaHttp);
+}
+
+// Satu atau beberapa foto dalam bingkai persegi. Foto tampil utuh (tidak dipangkas) dan bisa digeser.
+function galeri(p){
+  const foto = daftarFoto(p.foto), n = foto.length;
+  const banyak = n > 1;
+  const slide = (n ? foto : [""]).map(function(src, i){
+    const nama = banyak ? p.nama + ", foto " + (i + 1) + " dari " + n : p.nama;
+    return '<div class="slide"' + (banyak ? ' role="group" aria-roledescription="slide" aria-label="Foto ' + (i + 1) + ' dari ' + n + '"' : "") + '>' +
+      gambar(src, nama, i === 0) + '</div>';
+  }).join("");
+  const kiri = PANAH.replace("<svg ", '<svg style="transform:scaleX(-1)" ');
+  return '<div class="box"><div class="galeri"' +
+    (banyak ? ' tabindex="0" role="region" aria-roledescription="carousel" aria-label="Foto ' + esc(p.nama) + '"' : "") + '>' + slide + '</div>' +
+    (banyak ?
+      '<button class="gnav gprev" type="button" aria-label="Foto sebelumnya" disabled>' + kiri + '</button>' +
+      '<button class="gnav gnext" type="button" aria-label="Foto berikutnya">' + PANAH + '</button>' +
+      '<div class="gcount" aria-hidden="true">1 / ' + n + '</div>' +
+      '<div class="gdots" aria-hidden="true">' + foto.map(function(_, i){ return '<i' + (i === 0 ? ' class="on"' : "") + '></i>'; }).join("") + '</div>' +
+      '<p class="sr" role="status" aria-live="polite">Foto 1 dari ' + n + '</p>' : "") +
+    '</div>';
+}
+
+function pasangGaleri(){
+  const g = $app.querySelector(".galeri[tabindex]");
+  if(!g) return;
+  const box = g.parentNode, prev = box.querySelector(".gprev"), next = box.querySelector(".gnext");
+  const cnt = box.querySelector(".gcount"), titik = box.querySelectorAll(".gdots i"), st = box.querySelector("[role=status]");
+  const n = titik.length;
+  let aktif = 0, raf = 0;
+  function perbarui(){
+    raf = 0;
+    const i = Math.max(0, Math.min(n - 1, Math.round(g.scrollLeft / g.clientWidth)));
+    prev.disabled = i === 0;
+    next.disabled = i === n - 1;
+    if(i === aktif) return;
+    aktif = i;
+    titik.forEach(function(d, k){ d.classList.toggle("on", k === i); });
+    cnt.textContent = (i + 1) + " / " + n;
+    st.textContent = "Foto " + (i + 1) + " dari " + n;
+  }
+  function pindah(arah){
+    g.scrollBy({ left: arah * g.clientWidth, behavior: gerakOK ? "smooth" : "auto" });
+  }
+  prev.addEventListener("click", function(){ pindah(-1); });
+  next.addEventListener("click", function(){ pindah(1); });
+  g.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight"){ e.preventDefault(); pindah(1); }
+    if(e.key === "ArrowLeft"){ e.preventDefault(); pindah(-1); }
+  });
+  g.addEventListener("scroll", function(){ if(!raf) raf = requestAnimationFrame(perbarui); }, { passive: true });
+}
+
 function tombolForm(kunci){
   const k = KATEGORI[kunci];
   if(k.tipe === "info") return "";
@@ -410,7 +479,7 @@ function subKartu(kunci, p){
 function kartu(kunci, p, denganKategori){
   const sub = (denganKategori ? esc(KATEGORI[kunci].nama) + " · " : "") + subKartu(kunci, p);
   return '<a class="pcard" href="#/produk/' + kunci + '/' + encodeURIComponent(p._slug) + '">' +
-    '<div class="pimg">' + gambar(p.foto, p.nama) + '</div>' +
+    '<div class="pimg">' + gambar(daftarFoto(p.foto)[0], p.nama) + '</div>' +
     '<div class="pbar"><div><h3 class="pname">' + esc(p.nama) + '</h3><span class="psub">' + sub + '</span></div>' +
     '<span class="go">' + PANAH + '</span></div></a>';
 }
@@ -581,7 +650,7 @@ function halamanDetail(kunci, slug){
   $app.innerHTML =
   '<div class="wrap page-head"><div class="crumb"><a href="#/">Beranda</a> / <a href="#/katalog">Katalog</a> / <a href="#/katalog/' + kunci + '">' + esc(k.nama) + '</a> / ' + esc(p.nama) + '</div></div>' +
   '<div class="wrap detail">' +
-    '<div class="dphoto"><div class="box">' + gambar(p.foto, p.nama, true) + '</div></div>' +
+    '<div class="dphoto">' + galeri(p) + '</div>' +
     '<div class="dinfo">' +
       '<span class="k">' + esc(p.jenis || k.nama) + '</span>' +
       '<h1>' + esc(p.nama) + '</h1>' +
@@ -679,7 +748,7 @@ function render(jaga){
   else halamanBeranda();
   animasi(animar);
   pasangTilt($app.querySelector(".arch"));
-  pasangTilt($app.querySelector(".dphoto .box"));
+  pasangGaleri();
   if(!jaga) window.scrollTo(0, 0);
 }
 
