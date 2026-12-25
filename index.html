@@ -75,11 +75,10 @@ header.scrolled{box-shadow:0 10px 24px -14px rgba(29,78,110,.45)}
 .hero-bg{position:relative;overflow-x:clip}
 .hero{position:relative;z-index:2;padding-top:44px;padding-bottom:40px}
 .hero p{color:var(--ink)}
-.kw{font-weight:700;color:var(--navy)}
 .hero-copy{position:relative}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 h1{font-size:clamp(30px,5vw,50px);line-height:1.15;font-weight:800;color:var(--navy);letter-spacing:-.01em}
-h1 .kw{color:var(--red)}
+h1 span{color:var(--red)}
 .hero p{font-size:17px;max-width:500px;margin-top:16px}
 .arch{background:linear-gradient(155deg,#fff 0%,var(--tint) 48%,var(--tint2) 100%);border-radius:50% / 38%;aspect-ratio:4/5;display:grid;place-items:center;padding:12% 13%;max-width:400px;width:100%;justify-self:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -24px 40px -24px rgba(29,78,110,.22),0 2px 4px rgba(27,37,48,.05),0 34px 60px -26px rgba(29,78,110,.5)}
 .arch img{width:100%;height:auto;filter:drop-shadow(0 12px 14px rgba(29,78,110,.3))}
@@ -642,19 +641,19 @@ function halamanBeranda(){
   '<section class="hero-bg"><div class="dekor" aria-hidden="true"><i class="bola b1"></i><i class="bola b2"></i><i class="bola b3"></i></div>' +
   '<div class="wrap hero"><div class="hero-grid">' +
     '<div class="hero-copy">' +
-      '<h1>Katalog resmi <span class="kw" data-an="garis">HIMATHRIK</span></h1>' +
-      '<p>Lihat <span class="kw" data-an="stabilo">produk himpunan</span>, <span class="kw" data-an="stabilo">inventaris yang bisa disewa</span>, dan paket sponsorship. Pilih satu item untuk melihat detail dan cara memesan.</p>' +
+      '<h1>Katalog resmi <span>HIMATHRIK</span></h1>' +
+      '<p>Lihat produk himpunan, inventaris yang bisa disewa, dan paket sponsorship. Pilih satu item untuk melihat detail dan cara memesan.</p>' +
     '</div>' +
     '<div class="arch"><img src="logo.png" alt="Logo HIMATHRIK" width="426" height="555" fetchpriority="high" onerror="this.outerHTML=\'<div class=fallback>HIMATHRIK</div>\'"></div>' +
   '</div></div></section>' +
   (unggulan.length ?
     '<section class="sec"><div class="wrap">' +
-      '<div class="sec-head"><h2>Pilihan dari <span class="kw" data-an="stabilo">katalog</span></h2><p>Semua produk dipesan lewat pre-order.</p></div>' +
+      '<div class="sec-head"><h2>Pilihan dari katalog</h2><p>Semua produk dipesan lewat pre-order.</p></div>' +
       '<div class="pgrid">' + unggulan.join("") + '</div>' +
       '<div class="more"><a class="btn btn-line" href="#/katalog">Buka katalog lengkap</a></div>' +
     '</div></section>' : "") +
   '<section class="sec"><div class="wrap">' +
-    '<div class="sec-head"><h2>Telusuri <span class="kw" data-an="stabilo">kategori</span></h2>' +
+    '<div class="sec-head"><h2>Telusuri kategori</h2>' +
       (unggulan.length ? "" : '<p>Pilih kategori untuk melihat isi katalog.</p>') + '</div>' +
     chips("", false) +
     '<p class="how" style="margin-top:28px">Ingin mendukung kegiatan himpunan sebagai sponsor atau partner? <a href="#/katalog/sponsor" style="color:var(--navy);font-weight:700;text-decoration:underline">Lihat paket sponsorship</a>.</p>' +
@@ -662,8 +661,8 @@ function halamanBeranda(){
 }
 
 function infoCara(k){
-  return k.tipe === "po" ? "Semua produk di kategori ini dipesan lewat <span class=\"kw\" data-an=\"stabilo\">pre-order (PO)</span>. Pilih produk untuk melihat detail dan membuka formulir pemesanan."
-    : k.tipe === "sewa" ? "Aset di bawah ini <span class=\"kw\" data-an=\"stabilo\">disewakan, bukan dijual</span>. Pilih aset untuk melihat detail dan mengajukan sewa. Kembalikan aset tepat waktu. Keterlambatan kena denda sesuai tarif yang berlaku. Penyewa menanggung kerusakan yang terjadi selama masa sewa."
+  return k.tipe === "po" ? "Semua produk di kategori ini dipesan lewat pre-order (PO). Pilih produk untuk melihat detail dan membuka formulir pemesanan."
+    : k.tipe === "sewa" ? "Aset di bawah ini disewakan, bukan dijual. Pilih aset untuk melihat detail dan mengajukan sewa. Kembalikan aset tepat waktu. Keterlambatan kena denda sesuai tarif yang berlaku. Penyewa menanggung kerusakan yang terjadi selama masa sewa."
     : "";
 }
 
@@ -887,61 +886,6 @@ function pasangTilt(el){
   });
 }
 
-// Coretan Rough Notation pada kata kunci. Muncul saat kata masuk layar.
-let anotasi = [], pengamatKata = null;
-const GAYA_KATA = {
-  garis: { type: "underline", color: "#C8102E", strokeWidth: 3, padding: 3, iterations: 1 },
-  stabilo: { type: "highlight", color: "rgba(200,16,46,0.16)", padding: [1, 3], iterations: 1, multiline: true }
-};
-
-function bersihkanEfek(){
-  if(pengamatKata){ pengamatKata.disconnect(); pengamatKata = null; }
-  anotasi.forEach(function(a){ try{ a.remove(); }catch(e){} });
-  anotasi = [];
-}
-
-// Posisi coretan dihitung saat tampil, jadi tunggu animasi muncul pada induknya selesai.
-function tungguGerak(el){
-  return new Promise(function(selesai){
-    setTimeout(function(){
-      const rv = el.closest(".rv");
-      const jalan = rv && rv.getAnimations ? rv.getAnimations() : [];
-      if(!jalan.length) return selesai();
-      Promise.all(jalan.map(function(a){ return a.finished.catch(function(){}); })).then(function(){ selesai(); });
-    }, 300);
-  });
-}
-
-function pasangAnotasi(){
-  if(!window.RoughNotation) return;
-  const daftar = $app.querySelectorAll("[data-an]");
-  const peta = new Map();
-  daftar.forEach(function(el){
-    const a = window.RoughNotation.annotate(el, Object.assign({ animate: gerakOK, animationDuration: 700 }, GAYA_KATA[el.dataset.an] || GAYA_KATA.stabilo));
-    anotasi.push(a);
-    peta.set(el, a);
-  });
-  if(!("IntersectionObserver" in window) || !gerakOK){
-    anotasi.forEach(function(a){ a.show(); });
-    return;
-  }
-  let urut = 0;
-  pengamatKata = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting) return;
-      const a = peta.get(e.target);
-      pengamatKata.unobserve(e.target);
-      const jeda = (urut++ % 3) * 220;
-      tungguGerak(e.target).then(function(){ setTimeout(function(){ a.show(); }, jeda); });
-    });
-  }, { threshold: 0.9 });
-  daftar.forEach(function(el){ pengamatKata.observe(el); });
-}
-
-function siapkanEfek(){
-  pasangAnotasi();
-}
-
 function rute(){
   const h = location.hash.replace(/^#\/?/, "").split("/");
   const a = h[0], b = h[1], c = h[2];
@@ -973,7 +917,6 @@ function render(jaga){
     return;
   }
 
-  bersihkanEfek();
   const sig = location.hash || "#/";
   const animar = sig !== sigTerakhir;
   sigTerakhir = sig;
@@ -984,7 +927,6 @@ function render(jaga){
   animasi(animar);
   pasangTilt($app.querySelector(".arch"));
   pasangGaleri();
-  siapkanEfek();
   if(!jaga) window.scrollTo(0, 0);
 }
 
@@ -1114,11 +1056,6 @@ if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
     navigator.serviceWorker.register("sw.js").catch(function(){});
   });
 }
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js"></script>
-<script>
-// Rough Notation dimuat setelah halaman. Jika sudah siap, pasang coretan pada halaman yang tampil.
-window.addEventListener("load", function(){ if(typeof siapkanEfek === "function"){ bersihkanEfek(); siapkanEfek(); } });
 </script>
 </body>
 </html>
