@@ -1,11 +1,16 @@
-/* Service worker katalog HIMATHRIK.
+/* Service worker katalog Entrepreneurship HIMATHRIK.
    Berkas website: ambil dari internet dulu, simpan salinan, pakai salinan saat offline.
    Data katalog dari Apps Script tidak lewat sini. Data disimpan oleh index.html di localStorage. */
-const CACHE = "himathrik-v1";
+const CACHE = "himathrik-v2";
 const ASET = ["./", "index.html", "logo.png", "manifest.json", "icon-192.png", "icon-512.png"];
 
+// Satu berkas yang gagal diunduh tidak boleh menggagalkan pemasangan service worker.
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASET); }));
+  e.waitUntil(
+    caches.open(CACHE).then(function (c) {
+      return Promise.all(ASET.map(function (a) { return c.add(a).catch(function () {}); }));
+    })
+  );
   self.skipWaiting();
 });
 

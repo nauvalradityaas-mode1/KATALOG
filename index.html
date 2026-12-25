@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Katalog HIMATHRIK</title>
-<meta name="description" content="Katalog produk, inventaris sewa, dan paket sponsorship HIMATHRIK, FPIK Universitas Brawijaya.">
+<title>Katalog Entrepreneurship HIMATHRIK</title>
+<meta name="description" content="Katalog produk, inventaris sewa, dan paket sponsorship dari Departemen Entrepreneurship HIMATHRIK, FPIK Universitas Brawijaya.">
 <meta name="theme-color" content="#C8102E">
 <link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Katalog HIMATHRIK">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,6 +215,10 @@ footer h2{color:#fff;font-size:16px;margin-bottom:8px}
 footer p{font-size:14px;max-width:420px}
 .sosmed{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ig{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1.5px solid rgba(255,255,255,.4);border-radius:var(--r-ctl);color:#fff;font-weight:700;font-size:14px;transition:background .2s,transform .25s var(--ease)}
+.pasang{margin-top:14px}
+.pasang p{font-size:14px;max-width:420px;margin-top:10px}
+.pasang p:empty{display:none}
+button.ig{font:inherit;font-weight:700;font-size:14px;background:none;cursor:pointer}
 .ig:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
 .flinks{columns:2;font-size:14px}
 .flinks a{display:block;padding:6px 0}
@@ -313,7 +320,7 @@ h1{font-weight:800}
   <div class="wrap nav">
     <a href="#/" class="brand">
       <img src="logo.png" alt="" width="35" height="46">
-      <div>HIMATHRIK<small>Teknologi Hasil Perikanan UB</small></div>
+      <div>Entrepreneurship HIMATHRIK<small>Katalog departemen, FPIK UB</small></div>
     </a>
     <span class="jam" id="jam"></span>
     <nav id="nav" aria-label="Menu utama">
@@ -334,8 +341,8 @@ h1{font-weight:800}
   <div class="wrap">
     <div class="foot">
       <div>
-        <h2>HIMATHRIK</h2>
-        <p>Himpunan Mahasiswa Teknologi Hasil Perikanan, Fakultas Perikanan dan Ilmu Kelautan, Universitas Brawijaya.</p>
+        <h2>Departemen Entrepreneurship HIMATHRIK</h2>
+        <p>Departemen Entrepreneurship, Himpunan Mahasiswa Teknologi Hasil Perikanan, Fakultas Perikanan dan Ilmu Kelautan, Universitas Brawijaya.</p>
         <div class="sosmed">
         <a class="ig" href="https://www.instagram.com/himathrik/" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg>
@@ -350,6 +357,11 @@ h1{font-weight:800}
           himathrikofficial@gmail.com
         </a>
         </div>
+        <div class="pasang" id="pasang" hidden>
+          <button class="ig" type="button" id="btnPasang" hidden>Pasang di HP</button>
+          <button class="ig" type="button" id="btnSalin" hidden>Salin tautan</button>
+          <p id="infoPasang" role="status"></p>
+        </div>
       </div>
       <nav aria-label="Kategori katalog">
         <h2>Katalog</h2>
@@ -363,7 +375,7 @@ h1{font-weight:800}
         </div>
       </nav>
     </div>
-    <div class="copy">© <span id="tahun">2027</span> HIMATHRIK</div>
+    <div class="copy">© <span id="tahun">2027</span> Departemen Entrepreneurship HIMATHRIK</div>
   </div>
 </footer>
 
@@ -581,10 +593,10 @@ function tombolForm(kunci){
 function pesanPJ(k, nama){
   const sapa = "Halo kak, perkenalkan saya (nama lengkap) dari prodi (nama prodi) angkatan (tahun angkatan). ";
   if(k.tipe === "info"){
-    return "Halo kak, perkenalkan saya (nama lengkap) dari (nama instansi atau perusahaan). Saya ingin bertanya tentang kerja sama sponsorship atau partnership dengan HIMATHRIK.";
+    return "Halo kak, perkenalkan saya (nama lengkap) dari (nama instansi atau perusahaan). Saya ingin bertanya tentang kerja sama sponsorship atau partnership dengan Departemen Entrepreneurship HIMATHRIK.";
   }
   if(k.tipe === "sewa"){
-    return sapa + (nama ? "Saya ingin menyewa " + nama + ". Apakah masih tersedia?" : "Saya ingin bertanya tentang penyewaan inventaris HIMATHRIK.");
+    return sapa + (nama ? "Saya ingin menyewa " + nama + ". Apakah masih tersedia?" : "Saya ingin bertanya tentang penyewaan inventaris Departemen Entrepreneurship HIMATHRIK.");
   }
   return sapa + "Saya ingin bertanya tentang pemesanan " + nama + ".";
 }
@@ -635,8 +647,8 @@ function halamanBeranda(){
   '<section class="hero-bg">' +
   '<div class="wrap hero"><div class="hero-grid">' +
     '<div class="hero-copy">' +
-      '<h1>Katalog resmi <span>HIMATHRIK</span></h1>' +
-      '<p>Lihat produk himpunan, inventaris yang bisa disewa, dan paket sponsorship. Pilih satu item untuk melihat detail dan cara memesan.</p>' +
+      '<h1>Katalog <span>Entrepreneurship</span> HIMATHRIK</h1>' +
+      '<p>Dikelola Departemen Entrepreneurship HIMATHRIK. Lihat produk, inventaris yang bisa disewa, dan paket sponsorship. Pilih satu item untuk melihat detail dan cara memesan.</p>' +
     '</div>' +
     '<div class="arch"><img src="logo.png" alt="Logo HIMATHRIK" width="426" height="555" fetchpriority="high" onerror="this.outerHTML=\'<div class=fallback>HIMATHRIK</div>\'"></div>' +
   '</div></div></section>' +
@@ -726,7 +738,7 @@ function halamanKatalog(kunci){
   '</div>' +
   '<div class="wrap" style="margin-top:16px">' + chips(kunci, true) + '</div>' +
   '<section class="sec s-sec"><div class="wrap">' + isi + '</div></section>';
-  document.title = (semua ? "Katalog" : KATEGORI[kunci].nama + " | Katalog") + " | HIMATHRIK";
+  document.title = (semua ? "Katalog" : KATEGORI[kunci].nama + " | Katalog") + " | Entrepreneurship HIMATHRIK";
 }
 
 function sel(v){
@@ -802,7 +814,7 @@ function halamanDetail(kunci, slug){
   if(!p){
     $app.innerHTML = '<div class="state"><h1>Item tidak ditemukan</h1><p>Item ini mungkin sudah tidak ada di katalog.</p>' +
       '<a class="btn btn-red" href="#/katalog">Kembali ke katalog</a></div>';
-    document.title = "Item tidak ditemukan | HIMATHRIK";
+    document.title = "Item tidak ditemukan | Entrepreneurship HIMATHRIK";
     return;
   }
   const sewa = k.tipe === "sewa";
@@ -833,7 +845,7 @@ function halamanDetail(kunci, slug){
       '<p class="pj">Contact person: ' + esc(k.pj.nama) + '</p>' +
     '</div>' +
   '</div>';
-  document.title = p.nama + " | " + k.nama + " | HIMATHRIK";
+  document.title = p.nama + " | " + k.nama + " | Entrepreneurship HIMATHRIK";
 }
 
 // Muncul bertahap saat elemen masuk layar. Hanya animasi transform dan opacity agar ringan.
@@ -893,7 +905,7 @@ function rute(){
 function render(jaga){
   const r = rute();
   tutupMenu();
-  document.title = "Katalog HIMATHRIK";
+  document.title = "Katalog Entrepreneurship HIMATHRIK";
   document.querySelectorAll("#nav a").forEach(function(a){
     const aktif = (a.dataset.nav === "beranda" && r.v === "beranda") || (a.dataset.nav === "katalog" && r.v !== "beranda");
     if(aktif) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -1044,6 +1056,62 @@ window.addEventListener("scroll", function(){
   if(s !== headTinggi){ headTinggi = s; $head.classList.toggle("scrolled", s); }
 }, { passive: true });
 mulai();
+
+// Tombol pasang di HP. Chrome Android memberi tombol asli. iPhone dan aplikasi lain memakai petunjuk.
+(function(){
+  const kotak = document.getElementById("pasang");
+  const tombol = document.getElementById("btnPasang");
+  const salin = document.getElementById("btnSalin");
+  const info = document.getElementById("infoPasang");
+  const terpasang = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if(terpasang) return;
+  const ua = navigator.userAgent;
+  const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const dalamApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|BytedanceWebview|WhatsApp|; wv\)/i.test(ua);
+  const layarSentuh = window.matchMedia("(hover: none)").matches;
+  let tawaran = null;
+
+  function tampil(teks){ kotak.hidden = false; if(teks) info.textContent = teks; }
+
+  if(dalamApp){
+    tampil("Halaman ini terbuka di dalam aplikasi lain, jadi belum bisa dipasang. Salin tautan, lalu buka di Chrome (Android) atau Safari (iPhone).");
+    salin.hidden = false;
+    salin.addEventListener("click", function(){
+      const selesai = function(ok){ info.textContent = ok ? "Tautan sudah disalin. Tempel di Chrome atau Safari." : "Tautan tidak bisa disalin otomatis. Salin alamat dari kolom alamat browser."; };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(location.href.split("#")[0]).then(function(){ selesai(true); }, function(){ selesai(false); });
+      } else { selesai(false); }
+    });
+    return;
+  }
+  if(iOS){
+    tampil("Di iPhone: buka lewat Safari, ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.");
+    return;
+  }
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    tawaran = e;
+    info.textContent = "";
+    tombol.hidden = false;
+    tampil("");
+  });
+  tombol.addEventListener("click", function(){
+    if(!tawaran) return;
+    tawaran.prompt();
+    tawaran.userChoice.then(function(h){
+      tawaran = null;
+      tombol.hidden = true;
+      tampil(h.outcome === "accepted" ? "Terpasang. Cari ikon Katalog HIMATHRIK di layar utama." : "Pemasangan dibatalkan. Tekan tombol Pasang di HP lagi jika berubah pikiran.");
+      if(h.outcome !== "accepted") tombol.hidden = false;
+    });
+  });
+  window.addEventListener("appinstalled", function(){ tombol.hidden = true; tampil("Terpasang. Cari ikon Katalog HIMATHRIK di layar utama."); });
+  if(layarSentuh){
+    setTimeout(function(){
+      if(!tawaran && kotak.hidden) tampil("Jika tombol pasang tidak muncul: ketuk menu titik tiga di Chrome, lalu pilih Instal aplikasi atau Tambahkan ke layar utama.");
+    }, 5000);
+  }
+})();
 
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener("load", function(){
