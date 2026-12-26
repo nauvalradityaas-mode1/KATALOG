@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Caslon+Text:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --red:#C8102E;
@@ -311,25 +311,28 @@ h1{font-weight:800}
 .ig{border-radius:var(--r-ctl)}
 @media(prefers-reduced-motion:reduce){.btn:active{transform:none}}
 
-/* TEMA VINTAGE (hapus blok ini untuk kembali ke tema lama) */
-:root{--navy:#1D4E6E;--red:#C8102E;--red-dark:#A00D25;--gold:#1D4E6E;--bg:#FBF9F4;--card:#FFFEFB;--krem2:#F3EFE5;--tint:#EEF3F7;--tint2:#DCE7EF;--ink:#1B2530;--muted:#55606B;--line:#C9D3D9;--r-card:6px;--r-ctl:4px;
---sh1:4px 4px 0 rgba(27,37,48,.18);--sh3:7px 7px 0 rgba(27,37,48,.24)}
-body{background:var(--bg);font-family:'Libre Caslon Text',Georgia,serif}
-h1,h2,h3,footer h2{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;letter-spacing:.01em}
-h1{text-shadow:3px 3px 0 rgba(29,78,110,.2)}
-header{background:#FBF9F4;border-bottom:4px double var(--gold)}
-.jam{font-family:'Libre Caslon Text',Georgia,serif}
-.btn-red{background:var(--red);border:1px solid #8C0A1F;box-shadow:inset 0 0 0 2px #FFFEFB,4px 4px 0 rgba(27,37,48,.35)}
-.btn-red:hover{background:var(--red-dark);box-shadow:inset 0 0 0 2px #FFFEFB,5px 5px 0 rgba(27,37,48,.35)}
-.btn-line{background:var(--card);border:2px solid var(--navy);box-shadow:4px 4px 0 rgba(27,37,48,.25)}
-.btn-line:hover{background:var(--navy);color:#FBF9F4}
-.btn:active,.btn-red:active,.btn-line:active{transform:translate(3px,3px);box-shadow:none}
-.chips a{background:var(--card);border-color:var(--line);border-radius:4px}
-.chips a[aria-current="page"]{background:var(--navy);border-color:var(--gold);color:#FBF9F4}
-.pcard{background:var(--card);border:1px solid var(--gold);outline:3px double var(--gold);outline-offset:-8px;padding:12px}
-.arch{background:var(--card);border:6px double var(--gold);box-shadow:var(--sh3)}
-
-footer{background:var(--navy);border-top:6px double #E6EEF4;border-radius:0;color:#E6EEF4}
+/* TEMA SWISS (hapus blok ini untuk kembali ke tema lama) */
+:root{--bg:#FFFFFF;--card:#FFFFFF;--line:#1B2530;--r-card:0px;--r-ctl:0px;--sh1:none;--sh3:none}
+body{background:var(--bg);font-family:Helvetica,'Inter',Arial,sans-serif}
+h1,h2,h3,footer h2{font-family:Helvetica,'Inter',Arial,sans-serif;font-weight:800;letter-spacing:-.035em;text-shadow:none}
+h1{font-size:clamp(38px,7vw,76px);line-height:1}
+header{background:#fff;border-bottom:2px solid var(--ink);box-shadow:none}
+header.scrolled{box-shadow:none}
+.btn-red{background:var(--red);box-shadow:none;border:2px solid var(--red)}
+.btn-line{background:#fff;border:2px solid var(--ink);color:var(--ink);box-shadow:none}
+.btn-red:hover{background:var(--ink);border-color:var(--ink);box-shadow:none;transform:none}
+.btn-line:hover{background:var(--ink);color:#fff;box-shadow:none;transform:none}
+.btn:active,.btn-red:active,.btn-line:active{transform:none;box-shadow:none;opacity:.8}
+.chips{gap:0}
+.chips a{background:#fff;border:1px solid var(--ink);margin:0 -1px -1px 0;border-radius:0;box-shadow:none}
+.chips a:hover{transform:none;box-shadow:none;background:var(--tint)}
+.chips a[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:none}
+.pcard{background:#fff;border:0;border-top:4px solid var(--ink);border-radius:0;box-shadow:none;padding:12px 0}
+.pcard:hover{border-top-color:var(--red);transform:none}
+.pcard::after{display:none}
+.arch{background:var(--red);border:0;border-radius:0;box-shadow:none}
+.arch img{filter:brightness(0) invert(1)}
+footer{background:var(--navy);border-radius:0;box-shadow:none;border-top:8px solid var(--red)}
 </style>
 </head>
 <body>
