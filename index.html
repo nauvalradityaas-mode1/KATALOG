@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --red:#C8102E;
@@ -311,24 +311,31 @@ h1{font-weight:800}
 .ig{border-radius:var(--r-ctl)}
 @media(prefers-reduced-motion:reduce){.btn:active{transform:none}}
 
-/* TEMA PAPER CUTOUT (hapus blok ini untuk kembali ke tema lama) */
-:root{--bg:#EEF3F7;--card:#FFFEFB;--line:transparent;--sh1:3px 4px 0 rgba(27,37,48,.14),6px 10px 14px -6px rgba(27,37,48,.3);--sh3:5px 7px 0 rgba(27,37,48,.14),10px 18px 24px -8px rgba(27,37,48,.35)}
-body{background:var(--bg);font-family:'Nunito',system-ui,sans-serif}
-h1,h2,h3,footer h2{font-family:'Fredoka',sans-serif;font-weight:700}
-h1{text-shadow:3px 3px 0 #fff,6px 7px 0 rgba(29,78,110,.18)}
-header{background:var(--card);border:0;box-shadow:0 5px 0 var(--navy),0 10px 0 var(--red)}
-.btn-red{background:var(--red);border-radius:18px 10px 20px 12px;box-shadow:var(--sh1)}
-.btn-line{background:var(--card);border-radius:10px 20px 12px 18px;box-shadow:var(--sh1)}
-.btn-red:hover,.btn-line:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:var(--sh3)}
-.btn:active,.btn-red:active,.btn-line:active{transform:translate(3px,4px);box-shadow:0 1px 2px rgba(27,37,48,.3)}
-.chips a{background:var(--card);border:0;border-radius:14px 8px 16px 10px;box-shadow:var(--sh1)}
-.chips a[aria-current="page"]{background:var(--navy);color:#fff}
-.pcard{background:var(--card);border-radius:26px 14px 30px 16px;box-shadow:var(--sh1);padding:12px}
-.pcard:nth-child(odd){rotate:-.8deg}
-.pcard:nth-child(even){rotate:.8deg}
-.pcard::before{content:"";position:absolute;top:-8px;left:50%;width:70px;height:20px;translate:-50% 0;rotate:-3deg;background:rgba(220,231,239,.9);z-index:3}
-.arch{background:var(--card);border:0;rotate:2deg;box-shadow:-12px 10px 0 var(--navy),14px 22px 0 var(--red),18px 30px 30px -10px rgba(27,37,48,.4)}
-footer{background:var(--navy);border:0;border-radius:0;clip-path:polygon(0 14px,8% 3px,19% 12px,31% 0,44% 10px,58% 2px,70% 13px,83% 1px,92% 11px,100% 4px,100% 100%,0 100%)}
+/* TEMA OVERPRINT (hapus blok ini untuk kembali ke tema lama) */
+:root{--bg:#FAF7EF;--card:#FFFEFA;--line:#1D4E6E;--r-card:0px;--r-ctl:0px;--sh1:none;--sh3:none}
+body{background:var(--bg);font-family:'Work Sans',system-ui,sans-serif}
+h1,h2,h3,footer h2{font-family:'Archivo Black',sans-serif;font-weight:400}
+h1,h2{color:var(--navy);text-shadow:none}
+h1{text-transform:uppercase;font-size:clamp(32px,6vw,62px);line-height:1}
+h1 span{display:inline-block;margin-top:-.12em;color:var(--red);mix-blend-mode:multiply}
+h2{display:inline-block;background:linear-gradient(transparent 55%,rgba(200,16,46,.35) 55%)}
+footer h2{background:none;color:#fff}
+header{background:var(--bg);border-bottom:6px solid var(--navy)}
+.btn-red{background:var(--red);box-shadow:8px 6px 0 rgba(29,78,110,.45)}
+.btn-line{background:var(--card);border:2px solid var(--navy);box-shadow:8px 6px 0 rgba(200,16,46,.35)}
+.btn-red:hover{background:var(--red-dark);box-shadow:12px 9px 0 rgba(29,78,110,.45)}
+.btn-line:hover{background:var(--navy);color:#fff;box-shadow:12px 9px 0 rgba(200,16,46,.35)}
+.btn:active,.btn-red:active,.btn-line:active{transform:translate(4px,3px);box-shadow:none}
+.chips a{background:var(--card);border:2px solid var(--navy);border-radius:0;box-shadow:none}
+.chips a[aria-current="page"]{background:var(--navy);color:#fff;box-shadow:6px 5px 0 rgba(200,16,46,.55)}
+.pcard{background:var(--card);border:2px solid var(--navy);box-shadow:10px 8px 0 rgba(200,16,46,.3);padding:10px}
+.pcard::after{display:none}
+.arch{position:relative;isolation:isolate;background:none;border:0;box-shadow:none}
+.arch::before,.arch::after{content:"";position:absolute;width:85%;aspect-ratio:1;border-radius:50%;mix-blend-mode:multiply;z-index:-1}
+.arch::before{background:rgba(200,16,46,.55);top:4%;left:-6%}
+.arch::after{background:rgba(29,78,110,.45);bottom:4%;right:-6%}
+.arch img{mix-blend-mode:multiply}
+footer{background:var(--navy);border-top:14px solid var(--red);border-radius:0;box-shadow:none}
 </style>
 </head>
 <body>
