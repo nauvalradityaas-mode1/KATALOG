@@ -310,6 +310,98 @@ h1{font-weight:800}
 #nav a[aria-current="page"]{box-shadow:inset 0 2px 0 #fff,0 3px 0 #C9D3D9}
 .ig{border-radius:var(--r-ctl)}
 @media(prefers-reduced-motion:reduce){.btn:active{transform:none}}
+
+/* ===== Efek: meja putar, buku 3D, slider horizontal ===== */
+.putar{padding-top:8px}
+.ring-stage{position:relative;height:clamp(270px,48vw,350px);perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;margin-top:4px}
+.ring-stage.seret{cursor:grabbing}
+.ring-stage a,.ring-stage img{-webkit-user-drag:none;user-drag:none}
+.ring-stage::after{content:"";position:absolute;left:50%;bottom:4px;width:62%;height:28px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(29,78,110,.3),transparent);pointer-events:none}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.ring-stage.seret .ring{transition:none}
+.rk{position:absolute;left:calc(var(--w,160px)/-2);top:calc(var(--w,160px)*-.5 - 30px);width:var(--w,160px);padding:8px;border-radius:20px;background:linear-gradient(165deg,#FFFFFF,#FBF8F1);box-shadow:0 2px 0 #fff inset,0 18px 26px -14px rgba(29,50,70,.5);transform:rotateY(var(--a)) translateZ(var(--R,170px));backface-visibility:hidden;-webkit-backface-visibility:hidden;opacity:.55;transition:opacity .5s;display:block}
+.rk.on{opacity:1}
+.rk-img{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(160deg,#F4F0E6,#FBF9F2);box-shadow:inset 0 3px 8px rgba(60,48,20,.14)}
+.rk-img img{width:100%;height:100%;object-fit:cover}
+.rk-img.lg img{object-fit:contain;padding:10px}
+.rk-img .ph{font-size:48px}
+.rk-nama{display:block;margin-top:8px;font-size:14px;font-weight:800;line-height:1.25;color:var(--ink);text-align:center}
+.rk-jml{display:block;font-size:12px;color:var(--muted);text-align:center}
+.ring-info{text-align:center;max-width:520px;margin:10px auto 0}
+.ring-info h3{font-size:22px;font-weight:800;color:var(--navy);line-height:1.25}
+.ring-info p{color:var(--muted);font-size:15px;margin:4px 0 14px;min-height:3em}
+.ring-ctl{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.rbtn{width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;color:var(--navy);background:linear-gradient(180deg,#fff,#F4F0E6);box-shadow:inset 0 2px 0 #fff,0 4px 0 #C9D3D9,0 10px 14px -6px rgba(29,78,110,.4);transition:transform .12s var(--ease),box-shadow .12s}
+.rbtn:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.15),0 1px 0 #C9D3D9}
+.rbtn.kiri svg{transform:scaleX(-1)}
+
+.buku-sec .sec-head{margin-bottom:10px}
+.buku-wrap{container-type:inline-size;perspective:1800px;max-width:780px;margin:18px auto 0;--t:1.85cqw;outline-offset:8px}
+.buku-wrap.satu{max-width:340px;--t:3.8cqw}
+.buku{position:relative;width:100%;aspect-ratio:3/2;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.satu .buku{aspect-ratio:5/7}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s var(--ease),z-index 0s .45s}
+.satu .leaf{left:0;width:100%;transition:transform .9s var(--ease),opacity 0s .45s,z-index 0s .45s}
+.leaf.flip{transform:rotateY(-180deg)}
+.satu .leaf.flip{opacity:0;pointer-events:none}
+.fc{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:clamp(10.5px,var(--t),15px);line-height:1.45;padding:7% 7%;display:flex;flex-direction:column;background:linear-gradient(165deg,#FFFEFB,#F6F1E6)}
+.fc.dpn{border-radius:4px 14px 14px 4px;box-shadow:inset 14px 0 18px -14px rgba(60,48,20,.35),0 16px 24px -14px rgba(29,50,70,.45)}
+.fc.blk{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;box-shadow:inset -14px 0 18px -14px rgba(60,48,20,.35)}
+.satu .fc.dpn{border-radius:6px 16px 16px 6px}
+.fc.sampul{background:linear-gradient(160deg,#D3152F,#A00D25);color:#fff;align-items:center;justify-content:center;text-align:center}
+.bk-cover{display:flex;flex-direction:column;align-items:center;gap:.6em}
+.bk-cover img{width:34%;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));background:#fff;border-radius:12px;padding:6%}
+.bk-cover h3{font-size:1.7em;line-height:1.15;font-weight:800}
+.bk-cover p{opacity:.9;font-weight:700;letter-spacing:.08em}
+.bk-hint{margin-top:.8em;font-size:.85em;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:.3em 1em}
+.bk-no{font-size:.9em;font-weight:800;color:var(--red);letter-spacing:.12em}
+.bk-intro,.bk-gab{display:flex;flex-direction:column;height:100%}
+.bk-intro h3,.bk-gab h3{font-size:1.9em;line-height:1.15;font-weight:800;color:var(--navy);margin:.2em 0 .4em}
+.bk-gab h3{font-size:1.6em;margin-bottom:.25em}
+.bk-intro p,.bk-gab p{color:var(--muted)}
+.bk-intro .btn,.bk-gab .btn{margin-top:auto;min-height:40px;padding:8px 16px;font-size:.9em;align-self:flex-start}
+.bk-list{display:flex;flex-direction:column;gap:.7em;height:100%}
+.bk-gab .bk-list{height:auto;margin:.8em 0}
+.bk-jdl{font-size:.8em;font-weight:800;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
+.bk-row{display:flex;align-items:center;gap:.8em;padding:.5em;border-radius:14px;background:#fff;box-shadow:0 2px 0 #fff inset,0 6px 10px -6px rgba(29,50,70,.4)}
+.bk-th{flex:none;width:4.2em;height:4.2em;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(160deg,#F4F0E6,#FBF9F2);box-shadow:inset 0 2px 5px rgba(60,48,20,.14);position:relative}
+.bk-th img{width:100%;height:100%;object-fit:cover}
+.bk-th .ph{font-size:1.6em}
+.bk-tx{min-width:0;display:flex;flex-direction:column}
+.bk-tx b{font-size:1em;line-height:1.25;color:var(--ink);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bk-tx small{font-size:.85em;color:var(--muted)}
+.bk-meta{display:flex;flex-wrap:wrap;gap:.5em;margin-top:1em}
+.bk-meta span{font-size:.85em;font-weight:700;color:var(--navy);padding:.3em .9em;border-radius:99px;background:linear-gradient(180deg,#fff,#F4F0E6);box-shadow:inset 0 1px 0 #fff,0 2px 0 #C9D3D9}
+.bk-ul{margin:0;padding-left:1.1em;list-style:disc;color:var(--ink)}
+.bk-ul li{margin-bottom:.4em}
+.bk-more{margin-top:auto;font-weight:800;color:var(--navy);text-decoration:underline;font-size:.95em}
+.bk-end{align-items:center;justify-content:center;text-align:center;height:100%;display:flex;flex-direction:column;gap:.8em}
+.bk-end h3{font-size:1.5em;color:var(--navy);font-weight:800;line-height:1.2}
+.bk-end p{color:var(--muted)}
+.bk-ctl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:22px}
+.bk-no2{min-width:150px;text-align:center;font-weight:700;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.hs{position:relative}
+.hs-pin{position:sticky;top:82px;padding:6px 0 26px;overflow:hidden}
+.hs-view{padding:14px 0 18px}
+.hs-track{display:flex;gap:20px;width:max-content;padding:0 var(--gut) 0 max(var(--gut),calc((100vw - 1080px)/2 + var(--gut)));will-change:transform}
+.hs-track .pcard{flex:none;width:clamp(220px,62vw,290px)}
+.hs-bar{height:6px;border-radius:6px;background:var(--krem2);margin:6px auto 0;max-width:calc(1080px - 2*var(--gut));width:calc(100% - 2*var(--gut));box-shadow:inset 0 1px 3px rgba(60,48,20,.18);overflow:hidden}
+.hs-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#E0243F,var(--red));border-radius:6px}
+.hs.nat .hs-pin{position:static;padding-bottom:10px}
+.hs.nat .hs-view{overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.hs.nat .hs-track{transform:none!important;will-change:auto}
+.hs.nat .pcard{scroll-snap-align:start}
+.hs.nat .hs-bar{display:none}
+.hs .sec-head{padding-top:18px}
+
+@media(max-width:560px){
+  .rk-nama{font-size:13px}
+  .ring-info h3{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ring,.buku,.leaf,.rk{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -638,11 +730,6 @@ function chips(aktif, denganSemua){
 }
 
 function halamanBeranda(){
-  const unggulan = [];
-  GRUP_PO.forEach(function(k){
-    DATA[k].filter(function(p){ return p.unggulan; }).forEach(function(p){ unggulan.push(kartu(k, p, true)); });
-  });
-
   $app.innerHTML =
   '<section class="hero-bg">' +
   '<div class="wrap hero"><div class="hero-grid">' +
@@ -652,15 +739,9 @@ function halamanBeranda(){
     '</div>' +
     '<div class="arch"><img src="logo.png" alt="Logo HIMATHRIK" width="426" height="555" fetchpriority="high" onerror="this.outerHTML=\'<div class=fallback>HIMATHRIK</div>\'"></div>' +
   '</div></div></section>' +
-  (unggulan.length ?
-    '<section class="sec"><div class="wrap">' +
-      '<div class="sec-head"><h2>Pilihan dari katalog</h2><p>Semua produk dipesan lewat pre-order.</p></div>' +
-      '<div class="pgrid">' + unggulan.join("") + '</div>' +
-      '<div class="more"><a class="btn btn-line" href="#/katalog">Buka katalog lengkap</a></div>' +
-    '</div></section>' : "") +
+  htmlRing() + htmlBuku() + htmlSlider() +
   '<section class="sec"><div class="wrap">' +
-    '<div class="sec-head"><h2>Telusuri kategori</h2>' +
-      (unggulan.length ? "" : '<p>Pilih kategori untuk melihat isi katalog.</p>') + '</div>' +
+    '<div class="sec-head"><h2>Telusuri kategori</h2></div>' +
     chips("", false) +
     '<p class="how" style="margin-top:28px">Ingin mendukung kegiatan himpunan sebagai sponsor atau partner? <a href="#/katalog/sponsor" style="color:var(--navy);font-weight:700;text-decoration:underline">Lihat paket sponsorship</a>.</p>' +
   '</div></section>';
@@ -852,7 +933,7 @@ function halamanDetail(kunci, slug){
 function animasi(aktif){
   if(pengamat){ pengamat.disconnect(); pengamat = null; }
   if(!aktif || !gerakOK || !("IntersectionObserver" in window)) return;
-  const daftar = $app.querySelectorAll(".hero-grid > *, .page-head, .sec-head, .chips, .pcard, .tier, .icard, .dphoto, .dinfo, .s-sec h3, .tbl-desk, .two, .more");
+  const daftar = $app.querySelectorAll(".hero-grid > *, .page-head, .sec-head, .chips, .pgrid .pcard, .tier, .icard, .dphoto, .dinfo, .s-sec h3, .tbl-desk, .two, .more");
   pengamat = new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add("in"); pengamat.unobserve(e.target); }
@@ -892,6 +973,363 @@ function pasangTilt(el){
   });
 }
 
+// ===== Efek: meja putar, buku 3D, slider horizontal =====
+const lemah = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+  (navigator.deviceMemory && navigator.deviceMemory <= 2);
+const KAT_URUT = ITEM.concat(["sponsor"]);
+let bersih = [];
+let ringPos = 0;
+let bukuHal = 0;
+
+function fotoKategori(k){
+  if(k === "sponsor") return "logo.png";
+  const p = (DATA[k] || []).filter(function(x){ return daftarFoto(x.foto).length; })[0];
+  return p ? daftarFoto(p.foto)[0] : "";
+}
+
+function jumlahKategori(k){
+  if(k === "sponsor") return "Paket kerja sama";
+  const n = (DATA[k] || []).length;
+  return n ? n + " item" : "Segera hadir";
+}
+
+function htmlRing(){
+  const n = KAT_URUT.length;
+  const kartuRing = KAT_URUT.map(function(k, i){
+    return '<a class="rk" href="#/katalog/' + k + '" data-i="' + i + '" style="--a:' + (i * 360 / n) + 'deg">' +
+      '<div class="rk-img' + (k === "sponsor" ? " lg" : "") + '">' + gambar(fotoKategori(k), KATEGORI[k].nama) + '</div>' +
+      '<span class="rk-nama">' + esc(KATEGORI[k].nama) + '</span>' +
+      '<span class="rk-jml">' + esc(jumlahKategori(k)) + '</span></a>';
+  }).join("");
+  return '<section class="sec putar" aria-labelledby="t-putar"><div class="wrap">' +
+    '<div class="sec-head"><h2 id="t-putar">Putar untuk memilih kategori</h2><p>Seret, geser, atau pakai tombol panah.</p></div>' +
+    '<div class="ring-stage" id="ringStage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Kategori katalog">' +
+      '<div class="ring" id="ring">' + kartuRing + '</div></div>' +
+    '<div class="ring-info" aria-live="polite"><h3 id="ringNama"></h3><p id="ringDesk"></p></div>' +
+    '<div class="ring-ctl">' +
+      '<button class="rbtn kiri" id="ringPrev" type="button" aria-label="Kategori sebelumnya">' + PANAH + '</button>' +
+      '<a class="btn btn-red" id="ringBuka" href="#/katalog">Buka kategori</a>' +
+      '<button class="rbtn" id="ringNext" type="button" aria-label="Kategori berikutnya">' + PANAH + '</button>' +
+    '</div></div></section>';
+}
+
+function pasangRing(){
+  const stage = document.getElementById("ringStage");
+  if(!stage) return;
+  const ring = document.getElementById("ring");
+  const items = Array.prototype.slice.call(ring.children);
+  const n = items.length, step = 360 / n;
+  let pos = ringPos, rot = -pos * step, R = 170;
+  let interaksi = false, jeda = false, lihat = true, geser = false;
+
+  function mod(a){ return ((a % n) + n) % n; }
+  function ukur(){
+    const w = Math.round(Math.min(200, Math.max(124, stage.clientWidth * 0.32)));
+    R = Math.round(w / 2 / Math.tan(Math.PI / n) * (stage.clientWidth > 700 ? 2 : 1.5));
+    stage.style.setProperty("--w", w + "px");
+    stage.style.setProperty("--R", R + "px");
+  }
+  function tulisRot(){ ring.style.transform = "translateZ(" + (-R) + "px) rotateY(" + rot.toFixed(2) + "deg)"; }
+  function info(){
+    const k = KAT_URUT[mod(pos)];
+    document.getElementById("ringNama").textContent = KATEGORI[k].nama;
+    document.getElementById("ringDesk").textContent = KATEGORI[k].deskripsi;
+    const b = document.getElementById("ringBuka");
+    b.href = "#/katalog/" + k;
+    b.textContent = k === "sponsor" ? "Lihat paket sponsor" : "Buka " + KATEGORI[k].nama;
+    items.forEach(function(el, i){
+      const on = i === mod(pos);
+      el.classList.toggle("on", on);
+      el.tabIndex = on ? 0 : -1;
+    });
+  }
+  function ke(p){
+    pos = p; ringPos = p; rot = -pos * step;
+    tulisRot(); info();
+  }
+  ukur(); tulisRot(); info();
+
+  function pakai(){ interaksi = true; }
+  document.getElementById("ringPrev").addEventListener("click", function(){ pakai(); ke(pos - 1); });
+  document.getElementById("ringNext").addEventListener("click", function(){ pakai(); ke(pos + 1); });
+  stage.addEventListener("keydown", function(e){
+    if(e.key === "ArrowLeft"){ pakai(); ke(pos - 1); e.preventDefault(); }
+    else if(e.key === "ArrowRight"){ pakai(); ke(pos + 1); e.preventDefault(); }
+  });
+  ring.addEventListener("click", function(e){
+    const a = e.target.closest(".rk");
+    if(!a) return;
+    if(geser){ e.preventDefault(); return; }
+    const i = +a.dataset.i;
+    if(i !== mod(pos)){
+      e.preventDefault(); pakai();
+      let d = ((i - mod(pos)) % n + n) % n;
+      if(d > n / 2) d -= n;
+      ke(pos + d);
+    }
+  });
+
+  // Seret dengan pointer. Rotasi dihitung langsung, tanpa transisi saat menyeret.
+  let x0 = 0, rot0 = 0, aktifSeret = false;
+  function geserMove(e){
+    if(!aktifSeret) return;
+    const dx = e.clientX - x0;
+    if(Math.abs(dx) > 6) geser = true;
+    if(geser){
+      stage.classList.add("seret");
+      rot = rot0 + dx * 0.32;
+      tulisRot();
+    }
+  }
+  function geserSelesai(){
+    if(!aktifSeret) return;
+    aktifSeret = false;
+    window.removeEventListener("pointermove", geserMove);
+    window.removeEventListener("pointerup", geserSelesai);
+    window.removeEventListener("pointercancel", geserSelesai);
+    stage.classList.remove("seret");
+    if(geser){
+      pos = Math.round(-rot / step);
+      ke(pos);
+      setTimeout(function(){ geser = false; }, 60);
+    }
+  }
+  stage.addEventListener("pointerdown", function(e){
+    if(e.button > 0) return;
+    pakai();
+    aktifSeret = true; geser = false;
+    x0 = e.clientX; rot0 = rot;
+    window.addEventListener("pointermove", geserMove);
+    window.addEventListener("pointerup", geserSelesai);
+    window.addEventListener("pointercancel", geserSelesai);
+  });
+  stage.addEventListener("dragstart", function(e){ e.preventDefault(); });
+  stage.addEventListener("mouseenter", function(){ jeda = true; });
+  stage.addEventListener("mouseleave", function(){ jeda = false; });
+  stage.addEventListener("focusin", pakai);
+
+  let io = null;
+  if("IntersectionObserver" in window){
+    io = new IntersectionObserver(function(es){ lihat = es[0].isIntersecting; }, { threshold: 0.2 });
+    io.observe(stage);
+  }
+  const timer = (gerakOK && !lemah) ? setInterval(function(){
+    if(!interaksi && !jeda && lihat && !document.hidden) ke(pos + 1);
+  }, 4200) : 0;
+  window.addEventListener("resize", ukur);
+  bersih.push(function(){
+    clearInterval(timer);
+    if(io) io.disconnect();
+    window.removeEventListener("resize", ukur);
+    window.removeEventListener("pointermove", geserMove);
+    window.removeEventListener("pointerup", geserSelesai);
+    window.removeEventListener("pointercancel", geserSelesai);
+  });
+}
+
+// ----- Buku katalog 3D -----
+function bkBaris(k){
+  const daftar = DATA[k] || [];
+  if(k === "sponsor"){
+    const b = (DATA.sponsor_benefit || []).slice(0, 3);
+    return b.length ? '<ul class="bk-ul">' + b.map(function(x){ return '<li>' + esc(x.isi || x.kelompok || "") + '</li>'; }).join("") + '</ul>'
+      : '<p>Benefit dan paket kerja sama tersedia di halaman sponsor.</p>';
+  }
+  if(!daftar.length) return '<p>Belum ada item di kategori ini. Silakan cek lagi nanti.</p>';
+  return daftar.slice(0, 3).map(function(p){
+    return '<a class="bk-row" href="#/produk/' + k + '/' + encodeURIComponent(p._slug) + '">' +
+      '<span class="bk-th">' + gambar(daftarFoto(p.foto)[0], p.nama) + '</span>' +
+      '<span class="bk-tx"><b>' + esc(p.nama) + '</b><small>' + subKartu(k, p) + '</small></span></a>';
+  }).join("");
+}
+function bkSampul(){
+  return '<div class="bk-cover"><img src="logo.png" alt="" width="120" height="156" onerror="this.remove()">' +
+    '<h3>Katalog<br>Entrepreneurship</h3><p>HIMATHRIK</p><span class="bk-hint">Balik halaman</span></div>';
+}
+function bkNo(k){ return "Kategori " + (KAT_URUT.indexOf(k) + 1); }
+function bkIntro(k){
+  return '<div class="bk-intro"><span class="bk-no">' + esc(bkNo(k)) + '</span><h3>' + esc(KATEGORI[k].nama) + '</h3>' +
+    '<p>' + esc(KATEGORI[k].deskripsi) + '</p>' +
+    '<div class="bk-meta"><span>' + esc(jumlahKategori(k)) + '</span><span>' +
+      (KATEGORI[k].tipe === "po" ? "Pre-order" : KATEGORI[k].tipe === "sewa" ? "Disewakan" : "Informasi") + '</span></div>' +
+    '<a class="btn btn-line" href="#/katalog/' + k + '">Buka kategori</a></div>';
+}
+function bkItems(k){
+  return '<div class="bk-list"><span class="bk-jdl">' + esc(KATEGORI[k].nama) + '</span>' + bkBaris(k) +
+    '<a class="bk-more" href="#/katalog/' + k + '">Lihat semua</a></div>';
+}
+function bkGabung(k){
+  return '<div class="bk-gab"><span class="bk-no">' + esc(bkNo(k)) + '</span><h3>' + esc(KATEGORI[k].nama) + '</h3>' +
+    '<p>' + esc(KATEGORI[k].deskripsi) + '</p><div class="bk-list">' + bkBaris(k) + '</div>' +
+    '<a class="btn btn-line" href="#/katalog/' + k + '">Buka kategori</a></div>';
+}
+function bkAkhir(){
+  return '<div class="bk-end"><h3>Siap memesan?</h3><p>Buka kategori, pilih item, lalu isi formulir atau hubungi contact person.</p>' +
+    '<a class="btn btn-red" href="#/katalog/semua">Buka katalog lengkap</a></div>';
+}
+
+function daftarLeaf(satu){
+  const n = KAT_URUT.length, L = [];
+  if(satu){
+    L.push({ f: bkSampul(), b: "", s: true });
+    KAT_URUT.forEach(function(k){ L.push({ f: bkGabung(k), b: "" }); });
+    L.push({ f: bkAkhir(), b: "" });
+  } else {
+    L.push({ f: bkSampul(), b: bkIntro(KAT_URUT[0]), s: true });
+    for(let i = 1; i < n; i++) L.push({ f: bkItems(KAT_URUT[i - 1]), b: bkIntro(KAT_URUT[i]) });
+    L.push({ f: bkItems(KAT_URUT[n - 1]), b: bkAkhir() });
+  }
+  return L;
+}
+
+function htmlBuku(){
+  return '<section class="sec buku-sec" aria-labelledby="t-buku"><div class="wrap">' +
+    '<div class="sec-head"><h2 id="t-buku">Buka buku katalog</h2><p>Balik halaman untuk melihat tiap kategori.</p></div>' +
+    '<div class="buku-wrap" id="bukuWrap" tabindex="0" role="group" aria-roledescription="buku" aria-label="Buku katalog"></div>' +
+    '<div class="bk-ctl">' +
+      '<button class="rbtn kiri" id="bkPrev" type="button" aria-label="Halaman sebelumnya">' + PANAH + '</button>' +
+      '<span class="bk-no2" id="bkNo2" aria-live="polite"></span>' +
+      '<button class="rbtn" id="bkNext" type="button" aria-label="Halaman berikutnya">' + PANAH + '</button>' +
+    '</div></div></section>';
+}
+
+function pasangBuku(){
+  const wrap = document.getElementById("bukuWrap");
+  if(!wrap) return;
+  const mq = window.matchMedia("(max-width: 760px)");
+  let satu = mq.matches, leaves = [], buku = null, tot = 0;
+
+  function bangun(){
+    satu = mq.matches;
+    const L = daftarLeaf(satu);
+    tot = L.length;
+    wrap.classList.toggle("satu", satu);
+    wrap.innerHTML = '<div class="buku">' + L.map(function(x){
+      return '<div class="leaf"><div class="fc dpn' + (x.s ? " sampul" : "") + '">' + x.f + '</div>' +
+        (satu ? "" : '<div class="fc blk">' + x.b + '</div>') + '</div>';
+    }).join("") + '</div>';
+    buku = wrap.firstChild;
+    leaves = Array.prototype.slice.call(buku.children);
+    if(bukuHal > (satu ? tot - 1 : tot)) bukuHal = satu ? tot - 1 : tot;
+    perbarui();
+  }
+  function perbarui(){
+    const p = bukuHal;
+    leaves.forEach(function(el, i){
+      const flip = i < p;
+      el.classList.toggle("flip", flip);
+      el.style.zIndex = flip ? i : tot - i;
+      const dep = el.firstChild, bel = el.children[1];
+      const depOn = satu ? i === p : i === p;
+      dep.inert = !depOn; dep.setAttribute("aria-hidden", depOn ? "false" : "true");
+      if(bel){
+        const belOn = i === p - 1;
+        bel.inert = !belOn; bel.setAttribute("aria-hidden", belOn ? "false" : "true");
+      }
+    });
+    if(!satu){
+      const geser = p === 0 ? -25 : (p === tot ? 25 : 0);
+      buku.style.transform = "translateX(" + geser + "%)";
+    }
+    const maks = satu ? tot - 1 : tot;
+    document.getElementById("bkPrev").disabled = p <= 0;
+    document.getElementById("bkNext").disabled = p >= maks;
+    document.getElementById("bkNo2").textContent = p === 0 ? "Sampul" : (p >= maks ? "Halaman terakhir" : "Halaman " + p + " dari " + (maks - 1));
+  }
+  function pindah(d){
+    const maks = satu ? tot - 1 : tot;
+    const baru = Math.max(0, Math.min(maks, bukuHal + d));
+    if(baru === bukuHal) return;
+    bukuHal = baru; perbarui();
+  }
+  bangun();
+  document.getElementById("bkPrev").addEventListener("click", function(){ pindah(-1); });
+  document.getElementById("bkNext").addEventListener("click", function(){ pindah(1); });
+  wrap.addEventListener("keydown", function(e){
+    if(e.key === "ArrowLeft"){ pindah(-1); e.preventDefault(); }
+    else if(e.key === "ArrowRight"){ pindah(1); e.preventDefault(); }
+  });
+  let x0 = null, y0 = 0, swipe = false;
+  wrap.addEventListener("pointerdown", function(e){ x0 = e.clientX; y0 = e.clientY; swipe = false; });
+  wrap.addEventListener("pointerup", function(e){
+    if(x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    x0 = null;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){
+      swipe = true; pindah(dx < 0 ? 1 : -1);
+      setTimeout(function(){ swipe = false; }, 60);
+    }
+  });
+  wrap.addEventListener("click", function(e){ if(swipe){ e.preventDefault(); e.stopPropagation(); } }, true);
+  function ganti(){ bangun(); }
+  if(mq.addEventListener) mq.addEventListener("change", ganti); else mq.addListener(ganti);
+  bersih.push(function(){
+    if(mq.removeEventListener) mq.removeEventListener("change", ganti); else mq.removeListener(ganti);
+  });
+}
+
+// ----- Slider horizontal mengikuti scroll -----
+function htmlSlider(){
+  let daftar = [];
+  GRUP_PO.forEach(function(k){
+    DATA[k].filter(function(p){ return p.unggulan; }).forEach(function(p){ daftar.push({ k: k, p: p }); });
+  });
+  if(daftar.length < 3) daftar = semuaItem();
+  daftar = daftar.slice(0, 12);
+  if(!daftar.length) return "";
+  return '<section class="hs" id="hs" aria-labelledby="t-hs"><div class="hs-pin">' +
+    '<div class="wrap sec-head"><h2 id="t-hs">Pilihan dari katalog</h2><p>Gulir ke bawah, deretan item bergeser ke samping. Semua produk dipesan lewat pre-order.</p></div>' +
+    '<div class="hs-view"><div class="hs-track">' + daftar.map(function(x){ return kartu(x.k, x.p, true); }).join("") + '</div></div>' +
+    '<div class="hs-bar" aria-hidden="true"><i></i></div>' +
+    '<div class="wrap more"><a class="btn btn-line" href="#/katalog">Buka katalog lengkap</a></div>' +
+  '</div></section>';
+}
+
+function pasangSlider(){
+  const sec = document.getElementById("hs");
+  if(!sec) return;
+  const pin = sec.querySelector(".hs-pin"), view = sec.querySelector(".hs-view");
+  const track = sec.querySelector(".hs-track"), bar = sec.querySelector(".hs-bar i");
+  const alami = !gerakOK || lemah;
+  let lebih = 0, aktif = false, raf = 0;
+
+  function atas(){ return parseFloat(getComputedStyle(pin).top) || 0; }
+  function gerak(){
+    raf = 0;
+    if(!aktif) return;
+    const jarak = sec.offsetHeight - pin.offsetHeight;
+    const p = Math.min(1, Math.max(0, (atas() - sec.getBoundingClientRect().top) / jarak));
+    track.style.transform = "translate3d(" + (-p * lebih).toFixed(1) + "px,0,0)";
+    bar.style.transform = "scaleX(" + p.toFixed(3) + ")";
+  }
+  function ukur(){
+    sec.classList.remove("nat");
+    sec.style.height = "";
+    track.style.transform = "";
+    lebih = Math.max(0, track.scrollWidth - view.clientWidth);
+    aktif = !alami && lebih > 40;
+    if(!aktif){ sec.classList.add("nat"); return; }
+    sec.style.height = (pin.offsetHeight + lebih + 40) + "px";
+    gerak();
+  }
+  function minta(){ if(!raf) raf = requestAnimationFrame(gerak); }
+  ukur();
+  window.addEventListener("scroll", minta, { passive: true });
+  window.addEventListener("resize", ukur);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(ukur);
+  bersih.push(function(){
+    if(raf) cancelAnimationFrame(raf);
+    window.removeEventListener("scroll", minta);
+    window.removeEventListener("resize", ukur);
+  });
+}
+
+function pasangBeranda(){
+  pasangRing();
+  pasangBuku();
+  pasangSlider();
+}
+
 function rute(){
   const h = location.hash.replace(/^#\/?/, "").split("/");
   const a = h[0], b = h[1], c = h[2];
@@ -903,6 +1341,8 @@ function rute(){
 }
 
 function render(jaga){
+  bersih.forEach(function(f){ try{ f(); }catch(e){} });
+  bersih = [];
   const r = rute();
   tutupMenu();
   document.title = "Katalog Entrepreneurship HIMATHRIK";
@@ -931,6 +1371,7 @@ function render(jaga){
   else if(r.v === "katalog") halamanKatalog(r.k);
   else halamanBeranda();
   animasi(animar);
+  if(r.v === "beranda") pasangBeranda();
   pasangTilt($app.querySelector(".arch"));
   pasangGaleri();
   if(!jaga) window.scrollTo(0, 0);
